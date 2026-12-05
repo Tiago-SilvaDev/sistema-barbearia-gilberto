@@ -1,0 +1,10 @@
+import { Component } from '@angular/core';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatCard, MatCardActions, MatCardContent, MatCardTitle, MatCardSubtitle, MatCardHeader } from '@angular/material/card';
+@Component({
+  imports: [MatToolbarModule, MatCard, MatCardActions, MatCardContent, MatCardTitle, MatCardSubtitle, MatCardHeader],
+  selector: 'app-servicos',
+  styleUrl: './servicos.css',
+  templateUrl: './servicos.html',
+})
+export class Servicos {}

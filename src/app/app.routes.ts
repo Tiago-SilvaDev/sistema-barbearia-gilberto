@@ -1,10 +1,15 @@
+
 import { Routes } from '@angular/router';
 import { Login } from './paginas/login/login';
 import { Cadastro } from './paginas/cadastro/cadastro';
+import { Servicos } from './paginas/servicos/servicos';
+import { Agendar } from './paginas/agendar/agendar';
 
 export const routes: Routes = [
 
   {path: 'login' ,component: Login},
   {path: 'cadastro', component: Cadastro},
+  {path:'servicos' , component : Servicos},
+  {path: 'agendar' , component: Agendar}
 
 ];
