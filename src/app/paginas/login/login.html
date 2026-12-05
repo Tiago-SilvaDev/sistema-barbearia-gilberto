@@ -1,0 +1,46 @@
+<mat-toolbar class="toolbar">
+  <mat-icon>content_cut</mat-icon>
+  <span class="titulo-toolbar">Barbearia do Gilberto</span>
+  <mat-icon>content_cut</mat-icon>
+</mat-toolbar>
+
+<div class="login-container">
+  <mat-card class="login-card">
+
+    <div >
+        <h1 >Login</h1>
+        <mat-divider></mat-divider>
+      </div>
+
+    <form>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Usuário</mat-label>
+        <mat-icon matPrefix>person</mat-icon>
+        <input matInput type="text" id="usuario" placeholder="email ou nome de usuário" autocomplete="username" />
+      </mat-form-field>
+
+       <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Senha</mat-label>
+        <mat-icon matPrefix>lock</mat-icon>
+        <input matInput
+               [type]="ocultarSenha() ? 'password' : 'text'"
+               id="senha"
+               placeholder="digite sua senha"
+               autocomplete="current-password" />
+        <button mat-icon-button matSuffix type="button"
+                (click)="ocultarSenha.set(!ocultarSenha())"
+                aria-label="Mostrar ou ocultar senha">
+          <mat-icon>{{ ocultarSenha() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <button mat-flat-button type="submit" class="botao">Entrar</button>
+    </form>
+
+      <p class="link">
+        Não possui uma conta?
+        <a routerLink="/cadastro">Cadastre-se</a>
+      </p>
+
+  </mat-card>
+</div>

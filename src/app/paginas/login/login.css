@@ -1,0 +1,72 @@
+.toolbar {
+  background: #1e1e1e;
+  color: #d4af37;
+  gap: 12px;
+  justify-content: center; /* centraliza o texto e as duas tesouras */
+  padding-top: 50px;
+}
+
+.titulo-toolbar{
+  position: relative;
+  top: 10px;
+  font-size: 1.8rem;
+}
+
+.login-container {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: #1e1e1e;
+
+}
+
+.login-card {
+  width: 100%;
+  max-width: 640px;
+  min-height: 420px;
+  padding: 24px 56px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;     /* empilha os itens do card */
+  justify-content: flex-start;
+  gap: 20px;                  /* espaço entre título, campos e botão */
+  color: #f1f1f1;
+  background-color: #2a2a2a;
+
+}
+
+h1 {
+  text-align: center;
+  color: #d4af37;
+  font-size: 2.2rem;
+  margin: 0 0 8px;
+}
+
+mat-form-field {
+  width: 100%;                /* campos ocupam a largura toda */
+}
+
+.botao {
+  --mat-button-filled-container-color: #d4af37;
+  --mat-button-filled-label-text-color: #000;
+  --mat-button-filled-hover-container-color: #e6c14a;
+}
+
+.link {
+  text-align: center;
+  font-size: 1rem;
+  margin: 8px 0 0;
+}
+
+.link a {
+  color: #d4af37;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}

@@ -1,0 +1,71 @@
+<mat-toolbar class="toolbar">
+  <mat-icon>content_cut</mat-icon>
+  <span class="titulo-toolbar">Seja bem-vindo à Barbearia do Gilberto</span>
+  <mat-icon>content_cut</mat-icon>
+</mat-toolbar>
+
+<div class="cadastro-container">
+  <mat-card class="cadastro-card">
+
+    <div>
+      <h1>Criar conta</h1>
+      <mat-divider></mat-divider>
+    </div>
+
+    <form>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Nome completo</mat-label>
+        <mat-icon matPrefix>person</mat-icon>
+        <input matInput type="text" placeholder="digite seu nome completo" autocomplete="name" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Email</mat-label>
+        <mat-icon matPrefix>mail</mat-icon>
+        <input matInput type="email" placeholder="digite seu email" autocomplete="email" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Telefone</mat-label>
+        <mat-icon matPrefix>phone</mat-icon>
+        <input matInput type="tel" placeholder="(99) 99999-9999" autocomplete="tel" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Senha</mat-label>
+        <mat-icon matPrefix>lock</mat-icon>
+        <input matInput
+               [type]="ocultarSenha() ? 'password' : 'text'"
+               placeholder="digite sua senha"
+               autocomplete="new-password" />
+        <button mat-icon-button matSuffix type="button"
+                (click)="ocultarSenha.set(!ocultarSenha())"
+                aria-label="Mostrar ou ocultar senha">
+          <mat-icon>{{ ocultarSenha() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Confirmar senha</mat-label>
+        <mat-icon matPrefix>lock</mat-icon>
+        <input matInput
+               [type]="ocultarConfirmacao() ? 'password' : 'text'"
+               placeholder="confirme sua senha"
+               autocomplete="new-password" />
+        <button mat-icon-button matSuffix type="button"
+                (click)="ocultarConfirmacao.set(!ocultarConfirmacao())"
+                aria-label="Mostrar ou ocultar confirmação de senha">
+          <mat-icon>{{ ocultarConfirmacao() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <button mat-flat-button type="button" class="botao">Cadastrar</button>
+    </form>
+
+    <p class="link">
+      Já possui uma conta?
+      <a routerLink="/login">Entrar</a>
+    </p>
+
+  </mat-card>
+</div>
