@@ -1,0 +1,53 @@
+.agendar-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  text-align: center;
+  color: #d4af37;
+  margin-bottom: 16px;
+}
+
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.opcao {
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.opcao h3 {
+  margin: 4px 0;
+  color: #d4af37;
+}
+
+.horarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0 16px;
+}
+
+.resumo {
+  padding: 20px;
+  margin: 16px 0;
+}
+
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.botao {
+  --mat-button-filled-container-color: #d4af37;
+  --mat-button-filled-label-text-color: #000;
+  --mat-button-filled-hover-container-color: #e6c14a;
+}
