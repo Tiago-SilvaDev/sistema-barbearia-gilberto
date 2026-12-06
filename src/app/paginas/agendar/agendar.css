@@ -2,6 +2,7 @@
   max-width: 900px;
   margin: 0 auto;
   padding: 24px;
+
 }
 
 h1 {
@@ -15,17 +16,21 @@ h1 {
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 16px;
   padding: 16px 0;
+
+
 }
 
 .opcao {
   padding: 16px;
   text-align: center;
   cursor: pointer;
+
 }
 
 .opcao h3 {
   margin: 4px 0;
   color: #d4af37;
+
 }
 
 .horarios {
