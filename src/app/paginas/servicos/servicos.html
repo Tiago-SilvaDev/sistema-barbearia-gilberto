@@ -1,77 +1,19 @@
 <div class="pagina-servicos">
+  <div class="servicos-container">
+    <h1>Nossos serviços</h1>
 
-  <mat-toolbar class="matToolbar">
-    <span>Serviços Disponíveis</span>
-  </mat-toolbar>
-
-  <div class="container-servicos">
-
-<!-- Card 1 -->
-<mat-card class="card">
-  <mat-card-header>
-    <mat-card-title>Corte masculino</mat-card-title>
-    <mat-card-subtitle>Serviço de barbearia</mat-card-subtitle>
-  </mat-card-header>
-
-  <mat-card-content>
-    <p>Valor: R$ 35,00</p>
-    <p>Duração: 30 minutos</p>
-  </mat-card-content>
-
-  <mat-card-actions>
-    <button matButton="filled" routerLink="/agendar">Agendar</button>
-  </mat-card-actions>
-</mat-card>
-
-<!-- Card 2 -->
-<mat-card class="card">
-  <mat-card-header>
-    <mat-card-title>Barba</mat-card-title>
-    <mat-card-subtitle>Serviço de barbearia</mat-card-subtitle>
-  </mat-card-header>
-
-  <mat-card-content>
-    <p>Valor: R$ 25,00</p>
-    <p>Duração: 20 minutos</p>
-  </mat-card-content>
-
-  <mat-card-actions>
-    <button matButton="filled" routerLink="/agendar">Agendar</button>
-  </mat-card-actions>
-</mat-card>
-
-<!-- Card 3 -->
-<mat-card class="card">
-  <mat-card-header>
-    <mat-card-title>Corte + Barba</mat-card-title>
-    <mat-card-subtitle>Serviço completo</mat-card-subtitle>
-  </mat-card-header>
-
-  <mat-card-content>
-    <p>Valor: R$ 55,00</p>
-    <p>Duração: 50 minutos</p>
-  </mat-card-content>
-
-  <mat-card-actions>
-    <button matButton="filled" routerLink="/agendar">Agendar</button>
-  </mat-card-actions>
-</mat-card>
-
-<!-- Card 4 -->
-<mat-card class="card">
-  <mat-card-header>
-    <mat-card-title>Sobrancelha</mat-card-title>
-    <mat-card-subtitle>Serviço de design</mat-card-subtitle>
-  </mat-card-header>
-
-  <mat-card-content>
-    <p>Valor: R$ 15,00</p>
-    <p>Duração: 15 minutos</p>
-  </mat-card-content>
-
-  <mat-card-actions>
-    <button matButton="filled" routerLink="/agendar">Agendar horario</button>
-  </mat-card-actions>
-</mat-card>
-
-  </div> </div>
+    <div class="grade">
+      @for (s of servicos; track s.nome) {
+        <mat-card class="servico-card">
+          <h2>{{ s.nome }}</h2>
+          <p class="descricao">{{ s.descricao }}</p>
+          <div class="info">
+            <span><mat-icon>schedule</mat-icon> {{ s.duracao }} min</span>
+            <span class="preco">{{ s.preco | currency:'BRL' }}</span>
+          </div>
+          <button mat-flat-button class="botao" routerLink="/agendar">Agendar</button>
+        </mat-card>
+      }
+    </div>
+  </div>
+</div>

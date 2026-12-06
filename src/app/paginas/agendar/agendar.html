@@ -1,71 +1,73 @@
-<div class="agendar-container">
-  <h1>Agendar horário</h1>
+<div class="pagina-agendar">
+  <div class="agendar-container">
+    <h1>Agendar horário</h1>
 
-  <mat-stepper orientation="horizontal">
+    <mat-stepper orientation="horizontal">
 
-    <mat-step label="Serviço">
-      <div class="opcoes">
-        @for (s of servicos; track s.nome) {
-          <mat-card class="opcao">
-            <h3>{{ s.nome }}</h3>
-            <p>{{ s.duracao }} min</p>
-            <strong>{{ s.preco | currency:'BRL' }}</strong>
-          </mat-card>
-        }
-      </div>
-      <div class="acoes">
-        <button mat-flat-button class="botao" matStepperNext>Próximo</button>
-      </div>
-    </mat-step>
+      <mat-step label="Serviço">
+        <div class="opcoes">
+          @for (s of servicos; track s.nome) {
+            <mat-card class="opcao">
+              <h3>{{ s.nome }}</h3>
+              <p>{{ s.duracao }} min</p>
+              <strong>{{ s.preco | currency:'BRL' }}</strong>
+            </mat-card>
+          }
+        </div>
+        <div class="acoes">
+          <button mat-flat-button class="botao" matStepperNext>Próximo</button>
+        </div>
+      </mat-step>
 
-    <mat-step label="Profissional">
-      <div class="opcoes">
-        @for (p of profissionais; track p) {
-          <mat-card class="opcao">
-            <mat-icon>person</mat-icon>
-            <h3>{{ p }}</h3>
-          </mat-card>
-        }
-      </div>
-      <div class="acoes">
-        <button mat-button matStepperPrevious>Voltar</button>
-        <button mat-flat-button class="botao" matStepperNext>Próximo</button>
-      </div>
-    </mat-step>
+      <mat-step label="Profissional">
+        <div class="opcoes">
+          @for (p of profissionais; track p) {
+            <mat-card class="opcao">
+              <mat-icon>person</mat-icon>
+              <h3>{{ p }}</h3>
+            </mat-card>
+          }
+        </div>
+        <div class="acoes">
+          <button mat-button matStepperPrevious>Voltar</button>
+          <button mat-flat-button class="botao" matStepperNext>Próximo</button>
+        </div>
+      </mat-step>
 
-    <mat-step label="Data e horário">
-      <mat-form-field appearance="outline">
-        <mat-label>Data</mat-label>
-        <input matInput [matDatepicker]="picker" [min]="hoje" />
-        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-        <mat-datepicker #picker></mat-datepicker>
-      </mat-form-field>
+      <mat-step label="Data e horário">
+        <mat-form-field appearance="outline">
+          <mat-label>Data</mat-label>
+          <input matInput [matDatepicker]="picker" [min]="hoje" />
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
 
-      <div class="horarios">
-        @for (h of horariosDisponiveis; track h) {
-          <button mat-stroked-button type="button">{{ h }}</button>
-        }
-      </div>
-      <div class="acoes">
-        <button mat-button matStepperPrevious>Voltar</button>
-        <button mat-flat-button class="botao" matStepperNext>Próximo</button>
-      </div>
-    </mat-step>
+        <div class="horarios">
+          @for (h of horariosDisponiveis; track h) {
+            <button mat-stroked-button type="button">{{ h }}</button>
+          }
+        </div>
+        <div class="acoes">
+          <button mat-button matStepperPrevious>Voltar</button>
+          <button mat-flat-button class="botao" matStepperNext>Próximo</button>
+        </div>
+      </mat-step>
 
-    <mat-step label="Confirmação">
-      <mat-card class="resumo">
-        <h2>Resumo do agendamento</h2>
-        <p><strong>Serviço:</strong> Corte masculino</p>
-        <p><strong>Profissional:</strong> Carlos</p>
-        <p><strong>Data:</strong> 10/12/2026</p>
-        <p><strong>Horário:</strong> 14:00</p>
-        <p><strong>Valor:</strong> R$ 40,00</p>
-      </mat-card>
-      <div class="acoes">
-        <button mat-button matStepperPrevious>Voltar</button>
-        <button mat-flat-button class="botao" type="button">Confirmar</button>
-      </div>
-    </mat-step>
+      <mat-step label="Confirmação">
+        <mat-card class="resumo">
+          <h2>Resumo do agendamento</h2>
+          <p><strong>Serviço:</strong> Corte masculino</p>
+          <p><strong>Profissional:</strong> Carlos</p>
+          <p><strong>Data:</strong> 10/12/2026</p>
+          <p><strong>Horário:</strong> 14:00</p>
+          <p><strong>Valor:</strong> R$ 40,00</p>
+        </mat-card>
+        <div class="acoes">
+          <button mat-button matStepperPrevious>Voltar</button>
+          <button mat-flat-button class="botao" type="button">Confirmar</button>
+        </div>
+      </mat-step>
 
-  </mat-stepper>
+    </mat-stepper>
+  </div>
 </div>
