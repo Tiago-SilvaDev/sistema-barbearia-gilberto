@@ -1,0 +1,48 @@
+<div class="pagina-home">
+
+  <!-- 1. Hero -->
+  <section class="hero">
+    <mat-icon class="hero-icone">content_cut</mat-icon>
+    <h1>Barbearia do Gilberto</h1>
+    <p class="hero-texto">Tradição, estilo e atendimento de qualidade. Marque seu horário sem filas.</p>
+    <div class="hero-botoes">
+      <button mat-flat-button class="botao" routerLink="/agendar">Agendar horário</button>
+      <button mat-stroked-button class="botao-contorno" routerLink="/servicos">Ver serviços</button>
+    </div>
+  </section>
+
+  <!-- 2. Destaques -->
+  <section class="secao">
+    <h2>Por que nos escolher</h2>
+    <div class="grade">
+      @for (d of destaques; track d.titulo) {
+        <mat-card class="card">
+          <mat-icon class="card-icone">{{ d.icone }}</mat-icon>
+          <h3>{{ d.titulo }}</h3>
+          <p>{{ d.texto }}</p>
+        </mat-card>
+      }
+    </div>
+  </section>
+
+  <!-- 3. Horários e endereço -->
+  <section class="secao">
+    <h2>Onde e quando</h2>
+    <div class="grade duas-colunas">
+      <mat-card class="card">
+        <h3><mat-icon>schedule</mat-icon> Horário de funcionamento</h3>
+        @for (h of horarios; track h.dia) {
+          <p class="linha"><span>{{ h.dia }}</span> <strong>{{ h.horas }}</strong></p>
+        }
+      </mat-card>
+
+      <mat-card class="card">
+        <h3><mat-icon>location_on</mat-icon> Endereço</h3>
+        <p>Rua Exemplo, 123 - Centro</p>
+        <p>Brasília - DF</p>
+        <p class="linha"><span><mat-icon>phone</mat-icon> Telefone</span> <strong>(61) 99999-9999</strong></p>
+      </mat-card>
+    </div>
+  </section>
+
+</div>

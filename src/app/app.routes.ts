@@ -4,6 +4,7 @@ import { Login } from './paginas/login/login';
 import { Cadastro } from './paginas/cadastro/cadastro';
 import { Servicos } from './paginas/servicos/servicos';
 import { Agendar } from './paginas/agendar/agendar';
+import { Home } from './paginas/home/home';
 
 
 export const routes: Routes = [
@@ -12,6 +13,6 @@ export const routes: Routes = [
   {path: 'cadastro', component: Cadastro},
   {path:'servicos' , component : Servicos},
   {path: 'agendar' , component: Agendar},
-  {path: '', redirectTo: 'servicos', pathMatch: 'full'}
+  {path: '' , component: Home}
 
 ];
