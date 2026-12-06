@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="admpagina.css">
+</head>
+<body>
+
+
+  <main class="conteudo-principal">
+    <p>Data: {{ dataHoje }}</p>
+    <h1>Painel</h1>
+    <br>
+
+    <div class="linha-quadrados">
+      <div class="quadrado">
+        <p class="titulo-card">Agendamentos hoje</p>
+        <p class="numero-card">12</p>
+        <p class="subtitulo-card">11 ativos e 1 cancelado</p>
+      </div>
+
+      <div class="quadrado">
+        <p class="titulo-card">Faturamento Previsto Hoje</p>
+        <p class="numero-card">R$ 640</p>
+        <p class="subtitulo-card">R$ 250 ja concluidos</p>
+      </div>
+
+      <div class="quadrado">
+        <p class="titulo-card">Clientes no Mêss</p>
+        <p class="numero-card">120</p>
+        <p class="subtitulo-card">23 novos cadastros</p>
+      </div>
+
+      <div class="quadrado">
+        <p class="titulo-card">Cancelamentos no mês</p>
+        <p class="numero-card">6</p>
+        <p class="subtitulo-card">4% dos agendamentos</p>
+      </div>
+    </div>
+
+    <div class="secao-inferior">
+      <div class="card-agenda">
+        <div class="agenda-header">
+          <h3>Agenda de hoje</h3>
+          <div class="legenda">
+            <span class="legenda-item"><span class="bolinha" style="background:#2e6f40"></span> Concluído</span>
+            <span class="legenda-item"><span class="bolinha" style="background:#16222f"></span> Em andamento</span>
+            <span class="legenda-item"><span class="bolinha" style="background:#1e3a5f"></span> Agendado</span>
+          </div>
+        </div>
+
+        <div class="grade-agenda">
+          <div></div>
+          <div class="coluna-header">Rafael</div>
+          <div class="coluna-header">Bruno</div>
+          <div class="coluna-header">Diego</div>
+
+          <div class="coluna-horas">
+            <div class="hora-slot">09:00</div>
+            <div class="hora-slot">10:00</div>
+            <div class="hora-slot">11:00</div>
+            <div class="hora-slot">12:00</div>
+            <div class="hora-slot">13:00</div>
+            <div class="hora-slot">14:00</div>
+            <div class="hora-slot">15:00</div>
+            <div class="hora-slot">16:00</div>
+          </div>
+
+          <div class="coluna-profissional"></div>
+          <div class="coluna-profissional"></div>
+          <div class="coluna-profissional"></div>
+        </div>
+      </div>
+
+      <div class="coluna-direita">
+        <div class="card-lateral">
+          <div class="card-lateral-header">
+            <h3>Serviços mais pedidos</h3>
+            <span>no mês</span>
+          </div>
+
+          <div class="item-servico">
+            <div class="servico-info">
+              <strong>Corte masculino</strong>
+              <span>82</span>
+            </div>
+            <div class="barra-fundo">
+              <div class="barra-progresso" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <div class="item-servico">
+            <div class="servico-info">
+              <strong>Corte + Barba</strong>
+              <span>54</span>
+            </div>
+            <div class="barra-fundo">
+              <div class="barra-progresso" style="width: 65%;"></div>
+            </div>
+          </div>
+
+          <div class="item-servico">
+            <div class="servico-info">
+              <strong>Barba</strong>
+              <span>31</span>
+            </div>
+            <div class="barra-fundo">
+              <div class="barra-progresso" style="width: 38%;"></div>
+            </div>
+          </div>
+
+          <p class="rodape-card">Tabelas: agendamento, servicos</p>
+        </div>
+
+        <div class="card-lateral">
+          <div class="card-lateral-header">
+            <h3>Status de hoje</h3>
+          </div>
+
+          <div class="lista-status">
+            <div class="linha-status">
+              <span class="badge-status badge-verde">Concluídos</span>
+              <span class="numero-status">4</span>
+            </div>
+
+            <div class="linha-status">
+              <span class="badge-status badge-azul">Agendados</span>
+              <span class="numero-status">7</span>
+            </div>
+
+            <div class="linha-status">
+              <span class="badge-status badge-vermelho">Cancelados</span>
+              <span class="numero-status">1</span>
+            </div>
+          </div>
+
+          <p class="rodape-card">Campo: agendamento.status</p>
+        </div>
+      </div>
+    </div>
+    <br>
+  </main>
+</body>
+</html>
