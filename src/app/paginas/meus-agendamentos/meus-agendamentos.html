@@ -1,0 +1,42 @@
+<div class="pagina-agendamentos">
+  <div class="agendamentos-container">
+    <h1>Meus agendamentos</h1>
+
+    <div class="lista">
+      @for (a of agendamentos; track $index) {
+        <mat-card class="agendamento-card">
+
+          <div class="topo">
+            <h2>{{ a.servico }}</h2>
+            <span class="status"
+                  [class.agendado]="a.status === 'AGENDADO'"
+                  [class.concluido]="a.status === 'CONCLUIDO'"
+                  [class.cancelado]="a.status === 'CANCELADO'">
+              {{ a.status }}
+            </span>
+          </div>
+
+          <div class="detalhes">
+            <span><mat-icon>person</mat-icon> {{ a.profissional }}</span>
+            <span><mat-icon>event</mat-icon> {{ a.data }}</span>
+            <span><mat-icon>schedule</mat-icon> {{ a.horario }}</span>
+            <span class="preco">{{ a.preco | currency:'BRL' }}</span>
+          </div>
+
+          @if (a.status === 'AGENDADO') {
+            <div class="acoes">
+              <button mat-stroked-button class="botao-contorno" type="button">Cancelar</button>
+            </div>
+          }
+
+        </mat-card>
+      } @empty {
+        <p class="vazio">Você ainda não tem agendamentos.</p>
+      }
+    </div>
+
+    <div class="novo">
+      <button mat-flat-button class="botao" routerLink="/agendar">Novo agendamento</button>
+    </div>
+  </div>
+</div>

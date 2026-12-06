@@ -1,0 +1,115 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.pagina-agendamentos {
+  min-height: 100vh;
+  background-color: #1e1e1e;
+  box-sizing: border-box;
+}
+
+.agendamentos-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  text-align: center;
+  color: #d4af37;
+  margin-bottom: 24px;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.agendamento-card {
+  padding: 20px;
+  background-color: #2a2a2a;
+  color: #fff;
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.topo h2 {
+  margin: 0;
+  color: #d4af37;
+  font-size: 1.2rem;
+}
+
+.status {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.status.agendado {
+  background: #d4af37;
+}
+
+.status.concluido {
+  background: #81c784;
+}
+
+.status.cancelado {
+  background: #e57373;
+}
+
+.detalhes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: #ccc;
+}
+
+.detalhes span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.preco {
+  margin-left: auto;
+  font-weight: 700;
+  color: #d4af37;
+}
+
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.novo {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.vazio {
+  text-align: center;
+  color: #aaa;
+}
+
+.botao {
+  --mat-button-filled-container-color: #d4af37;
+  --mat-button-filled-label-text-color: #000;
+  --mat-button-filled-hover-container-color: #e6c14a;
+}
+
+.botao-contorno {
+  --mat-button-outlined-label-text-color: #e57373;
+  --mat-button-outlined-outline-color: #e57373;
+}
