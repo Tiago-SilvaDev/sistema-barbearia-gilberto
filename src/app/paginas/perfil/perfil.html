@@ -1,0 +1,67 @@
+<div class="pagina-perfil">
+  <div class="perfil-container">
+    <h1>Meu perfil</h1>
+
+    <!-- Dados pessoais -->
+    <mat-card class="card">
+      <h2><mat-icon>person</mat-icon> Dados pessoais</h2>
+
+      <form class="formulario">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Nome completo</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <input matInput type="text" value="Tiago da Silva" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Email</mat-label>
+          <mat-icon matPrefix>mail</mat-icon>
+          <input matInput type="email" value="tiago@email.com" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Telefone</mat-label>
+          <mat-icon matPrefix>phone</mat-icon>
+          <input matInput type="tel" value="(61) 99999-9999" />
+        </mat-form-field>
+
+        <div class="acoes">
+          <button mat-flat-button class="botao" type="button">Salvar alterações</button>
+        </div>
+      </form>
+    </mat-card>
+
+    <!-- Alterar senha -->
+    <mat-card class="card">
+      <h2><mat-icon>lock</mat-icon> Alterar senha</h2>
+
+      <form class="formulario">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Senha atual</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input matInput [type]="ocultarAtual() ? 'password' : 'text'" autocomplete="current-password" />
+          <button mat-icon-button matSuffix type="button"
+                  (click)="ocultarAtual.set(!ocultarAtual())"
+                  aria-label="Mostrar ou ocultar senha atual">
+            <mat-icon>{{ ocultarAtual() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Nova senha</mat-label>
+          <mat-icon matPrefix>lock_reset</mat-icon>
+          <input matInput [type]="ocultarNova() ? 'password' : 'text'" autocomplete="new-password" />
+          <button mat-icon-button matSuffix type="button"
+                  (click)="ocultarNova.set(!ocultarNova())"
+                  aria-label="Mostrar ou ocultar nova senha">
+            <mat-icon>{{ ocultarNova() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <div class="acoes">
+          <button mat-flat-button class="botao" type="button">Alterar senha</button>
+        </div>
+      </form>
+    </mat-card>
+  </div>
+</div>

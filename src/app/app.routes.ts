@@ -6,6 +6,7 @@ import { Servicos } from './paginas/servicos/servicos';
 import { Agendar } from './paginas/agendar/agendar';
 import { Home } from './paginas/home/home';
 import { MeusAgendamentos } from './paginas/meus-agendamentos/meus-agendamentos';
+import { Perfil } from './paginas/perfil/perfil';
 
 
 export const routes: Routes = [
@@ -15,6 +16,7 @@ export const routes: Routes = [
   {path:'servicos' , component : Servicos},
   {path: 'agendar' , component: Agendar},
   {path: 'agendamentos' , component: MeusAgendamentos},
-  {path: '' , component: Home}
+  {path: '' , component: Home},
+  {path: 'perfil' , component: Perfil}
 
 ];
