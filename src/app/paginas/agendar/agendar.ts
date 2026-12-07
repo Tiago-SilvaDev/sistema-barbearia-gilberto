@@ -12,6 +12,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { ProfissionalService } from '../../services/profissional';
 import { toSignal } from '@angular/core/rxjs-interop';
 
+
 @Component({
   selector: 'app-agendar',
   providers: [provideNativeDateAdapter()],
