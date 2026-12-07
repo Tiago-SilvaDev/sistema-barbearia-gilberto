@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { ServicoService } from './../../services/servico';
+import { Component, inject } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatStepperModule } from '@angular/material/stepper';
@@ -8,6 +9,8 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
+import { ProfissionalService } from '../../services/profissional';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-agendar',
@@ -21,19 +24,15 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class Agendar {
 
+  private servicoService = inject(ServicoService);
+  private profissionalService = inject(ProfissionalService)
+
   hoje = new Date()
 
-  servicos = [
+  servicos = toSignal(this.servicoService.listar(),{ initialValue: []});
 
-    {nome: 'Corte masculino' , duracao: 30 ,preco: 40},
-    {nome: 'Corte + barba' , durecao: 50 , preco: 55},
-    {nome: 'Barba' , duracao: 20 ,preco: 20},
-    {nome: 'Sonbrancelha' , duracao: 15, preco: 15}
+  profissionais = toSignal(this.profissionalService.Listar(), {initialValue: []});
 
-  ]
-
-  profissionais = ['Carlos','Marcos','Tiago','Filipe']
-
-  horariosDisponiveis = ['9:30','10:30','11:30']
+  horarios = ['9:30','10:30','11:30'];
 
 }

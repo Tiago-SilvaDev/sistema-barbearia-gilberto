@@ -6,10 +6,10 @@
 
       <mat-step label="Serviço">
         <div class="opcoes">
-          @for (s of servicos; track s.nome) {
+          @for (s of servicos(); track s.id) {
             <mat-card class="opcao">
               <h3>{{ s.nome }}</h3>
-              <p>{{ s.duracao }} min</p>
+              <p>{{ s.duracaoMinutos }} min</p>
               <strong>{{ s.preco | currency:'BRL' }}</strong>
             </mat-card>
           }
@@ -21,10 +21,10 @@
 
       <mat-step label="Profissional">
         <div class="opcoes">
-          @for (p of profissionais; track p) {
+          @for (p of profissionais(); track p.id) {
             <mat-card class="opcao">
               <mat-icon>person</mat-icon>
-              <h3>{{ p }}</h3>
+              <h3>{{ p.nome }}</h3>
             </mat-card>
           }
         </div>
@@ -43,7 +43,7 @@
         </mat-form-field>
 
         <div class="horarios">
-          @for (h of horariosDisponiveis; track h) {
+          @for (h of horarios; track h) {
             <button mat-stroked-button type="button">{{ h }}</button>
           }
         </div>
