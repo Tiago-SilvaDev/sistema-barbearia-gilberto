@@ -72,3 +72,9 @@ h1 {
   --mat-button-filled-label-text-color: #000;
   --mat-button-filled-hover-container-color: #e6c14a;
 }
+
+
+.vazio {
+  text-align: center;
+  color: #aaa;
+}

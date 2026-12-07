@@ -2,18 +2,22 @@
   <div class="servicos-container">
     <h1>Nossos serviços</h1>
 
-    <div class="grade">
-      @for (s of servicos; track s.nome) {
-        <mat-card class="servico-card">
-          <h2>{{ s.nome }}</h2>
-          <p class="descricao">{{ s.descricao }}</p>
-          <div class="info">
-            <span><mat-icon>schedule</mat-icon> {{ s.duracao }} min</span>
-            <span class="preco">{{ s.preco | currency:'BRL' }}</span>
-          </div>
-          <button mat-flat-button class="botao" routerLink="/agendar">Agendar</button>
-        </mat-card>
-      }
-    </div>
+    @if (servicos().length === 0) {
+      <p class="vazio">Nenhum serviço disponível no momento.</p>
+    } @else {
+      <div class="grade">
+        @for (s of servicos(); track s.id) {
+          <mat-card class="servico-card">
+            <h2>{{ s.nome }}</h2>
+            <p class="descricao">{{ s.descricao }}</p>
+            <div class="info">
+              <span><mat-icon>schedule</mat-icon> {{ s.duracaoMinutos }} min</span>
+              <span class="preco">{{ s.preco | currency:'BRL' }}</span>
+            </div>
+            <button mat-flat-button class="botao" routerLink="/agendar">Agendar</button>
+          </mat-card>
+        }
+      </div>
+    }
   </div>
 </div>

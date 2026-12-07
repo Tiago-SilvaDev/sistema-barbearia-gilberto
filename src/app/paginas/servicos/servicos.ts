@@ -1,10 +1,14 @@
+import { ServicoService } from './../../services/servico';
 
-import { Component } from '@angular/core';
+import { Component , inject} from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { toSignal } from '@angular/core/rxjs-interop';
+
+
 
 @Component({
   selector: 'app-servicos',
@@ -13,10 +17,8 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrl: './servicos.css',
 })
 export class Servicos {
-  servicos = [
-    { nome: 'Corte masculino', descricao: 'Corte na tesoura ou máquina', duracao: 30, preco: 40 },
-    { nome: 'Barba', descricao: 'Barba com toalha quente', duracao: 30, preco: 30 },
-    { nome: 'Corte + barba', descricao: 'Combo completo', duracao: 60, preco: 65 },
-    { nome: 'Sobrancelha', descricao: 'Design com navalha', duracao: 15, preco: 15 },
-  ];
+
+  private servicoService = inject(ServicoService)
+
+  servicos = toSignal(this.servicoService.listar(), { initialValue: [] });
 }
