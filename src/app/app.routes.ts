@@ -19,5 +19,13 @@ export const routes: Routes = [
   {path: 'agendamentos' , component: MeusAgendamentos},
   {path: '' , component: Home},
   {path: 'perfil' , component: Perfil},
-  { path: 'painel', component: Admpagina },
+
+  { path: 'admin',
+    children: [
+      {path: '' , redirectTo: 'painel' , pathMatch: 'full'},
+      {path: 'painel' , component: Admpagina}
+    ]
+  },
+
+  {path:'**' , redirectTo:''},
 ];
