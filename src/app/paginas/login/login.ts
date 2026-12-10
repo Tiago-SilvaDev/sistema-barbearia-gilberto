@@ -63,7 +63,7 @@ export class Login {
 
       alert('Login realizado com sucesso!');
 
-      this.router.navigate(['/perfil']);
+      this.router.navigate(['/servicos']);
     },
 
     error: (erro) => {
