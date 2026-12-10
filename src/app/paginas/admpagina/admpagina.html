@@ -1,144 +1,206 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <link rel="stylesheet" href="admpagina.css">
-</head>
-<body>
+<div class="conteudo-principal">
 
+  <h1>Painel Administrativo</h1>
 
-  <main class="conteudo-principal">
-    <p>Data: {{ dataHoje }}</p>
-    <h1>Painel</h1>
-    <br>
+  @if (mensagem()) {
+    <div class="mensagem-painel">
+      {{ mensagem() }}
+    </div>
+  }
 
-    <div class="linha-quadrados">
-      <div class="quadrado">
-        <p class="titulo-card">Agendamentos hoje</p>
-        <p class="numero-card">12</p>
-        <p class="subtitulo-card">11 ativos e 1 cancelado</p>
-      </div>
+  <div class="linha-quadrados">
 
-      <div class="quadrado">
-        <p class="titulo-card">Faturamento Previsto Hoje</p>
-        <p class="numero-card">R$ 640</p>
-        <p class="subtitulo-card">R$ 250 ja concluidos</p>
-      </div>
+    <div class="quadrado">
+      <h3 class="titulo-card">Agendamentos hoje</h3>
 
-      <div class="quadrado">
-        <p class="titulo-card">Clientes no Mêss</p>
-        <p class="numero-card">120</p>
-        <p class="subtitulo-card">23 novos cadastros</p>
-      </div>
+      <p class="numero-card">{{ totalAgendamentosHoje() }}</p>
 
-      <div class="quadrado">
-        <p class="titulo-card">Cancelamentos no mês</p>
-        <p class="numero-card">6</p>
-        <p class="subtitulo-card">4% dos agendamentos</p>
+      <div class="subtitulo-card">
+        <span>Ativos: {{ agendamentosAtivosHoje() }}</span>
+        <br>
+        <span>Cancelados: {{ agendamentosCanceladosHoje() }}</span>
       </div>
     </div>
 
-    <div class="secao-inferior">
-      <div class="card-agenda">
-        <div class="agenda-header">
-          <h3>Agenda de hoje</h3>
-          <div class="legenda">
-            <span class="legenda-item"><span class="bolinha" style="background:#2e6f40"></span> Concluído</span>
-            <span class="legenda-item"><span class="bolinha" style="background:#16222f"></span> Em andamento</span>
-            <span class="legenda-item"><span class="bolinha" style="background:#1e3a5f"></span> Agendado</span>
-          </div>
+    <div class="quadrado">
+      <h3 class="titulo-card">Faturamento</h3>
+
+      <p class="numero-card">
+        {{ faturamentoPrevisto() | currency:'BRL' }}
+      </p>
+
+      <div class="subtitulo-card">
+        <span>Previsto hoje</span>
+        <br>
+        <span>
+          {{ faturamentoRealizado() | currency:'BRL' }} já realizados
+        </span>
+      </div>
+    </div>
+
+    <div class="quadrado">
+      <h3 class="titulo-card">Clientes</h3>
+
+      <p class="numero-card">{{ totalClientes() }}</p>
+
+      <div class="subtitulo-card">
+        <span>Total de clientes</span>
+        <br>
+        <span>{{ novosClientesNoMes() }} novos neste mês</span>
+      </div>
+    </div>
+
+    <div class="quadrado">
+      <h3 class="titulo-card">Cancelamentos</h3>
+
+      <p class="numero-card">{{ cancelamentosNoMes() }}</p>
+
+      <div class="subtitulo-card">
+        <span>Neste mês</span>
+        <br>
+        <span>
+          {{ porcentagemCancelamentosNoMes() | number:'1.0-1' }}% dos agendamentos
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="secao-inferior">
+
+    <div class="card-agenda">
+
+      <div class="agenda-header">
+
+        <div>
+          <h2>Agenda de hoje</h2>
+          <p>Agendamentos organizados por profissional</p>
         </div>
+
+        <div class="legenda">
+
+          <div class="legenda-item">
+            <i class="bolinha verde"></i>
+            Concluído
+          </div>
+
+          <div class="legenda-item">
+            <i class="bolinha dourado"></i>
+            Agendado
+          </div>
+
+          <div class="legenda-item">
+            <i class="bolinha cinza"></i>
+            Cancelado
+          </div>
+
+        </div>
+
+      </div>
+
+      @if (agendaHoje().length > 0) {
 
         <div class="grade-agenda">
-          <div></div>
-          <div class="coluna-header">Rafael</div>
-          <div class="coluna-header">Bruno</div>
-          <div class="coluna-header">Diego</div>
 
-          <div class="coluna-horas">
-            <div class="hora-slot">09:00</div>
-            <div class="hora-slot">10:00</div>
-            <div class="hora-slot">11:00</div>
-            <div class="hora-slot">12:00</div>
-            <div class="hora-slot">13:00</div>
-            <div class="hora-slot">14:00</div>
-            <div class="hora-slot">15:00</div>
-            <div class="hora-slot">16:00</div>
-          </div>
+          @for (profissional of profissionaisAgenda(); track profissional) {
 
-          <div class="coluna-profissional"></div>
-          <div class="coluna-profissional"></div>
-          <div class="coluna-profissional"></div>
-        </div>
-      </div>
+            <div class="coluna-profissional-agenda">
 
-      <div class="coluna-direita">
-        <div class="card-lateral">
-          <div class="card-lateral-header">
-            <h3>Serviços mais pedidos</h3>
-            <span>no mês</span>
-          </div>
+              <div class="coluna-header">
+                {{ profissional }}
+              </div>
 
-          <div class="item-servico">
-            <div class="servico-info">
-              <strong>Corte masculino</strong>
-              <span>82</span>
+              @for (a of agendaDoProfissional(profissional); track a.id) {
+
+                <div
+                  class="evento-agenda"
+                  [class.evento-concluido]="a.status === 'CONCLUIDO'"
+                  [class.evento-cancelado]="a.status === 'CANCELADO'"
+                  [class.evento-agendado]="a.status === 'AGENDADO'">
+
+                  <strong>
+                    {{ a.dataHoraInicio.substring(11, 16) }}
+                    -
+                    {{ a.dataHoraFim.substring(11, 16) }}
+                  </strong>
+
+                  <span>{{ a.nomeCliente }}</span>
+
+                  <span>{{ a.nomeServico }}</span>
+
+                  <small>{{ a.status }}</small>
+
+                  @if (a.status === 'AGENDADO') {
+                    <button
+                      class="botao-concluir"
+                      type="button"
+                      [disabled]="concluindoId() === a.id"
+                      (click)="concluirAgendamento(a.id)">
+
+                      {{ concluindoId() === a.id ? 'Concluindo...' : 'Concluir atendimento' }}
+
+                    </button>
+                  }
+
+                </div>
+
+              } @empty {
+
+                <p class="sem-agendamentos">
+                  Nenhum agendamento.
+                </p>
+
+              }
+
             </div>
-            <div class="barra-fundo">
-              <div class="barra-progresso" style="width: 100%;"></div>
-            </div>
-          </div>
 
-          <div class="item-servico">
-            <div class="servico-info">
-              <strong>Corte + Barba</strong>
-              <span>54</span>
-            </div>
-            <div class="barra-fundo">
-              <div class="barra-progresso" style="width: 65%;"></div>
-            </div>
-          </div>
+          }
 
-          <div class="item-servico">
-            <div class="servico-info">
-              <strong>Barba</strong>
-              <span>31</span>
-            </div>
-            <div class="barra-fundo">
-              <div class="barra-progresso" style="width: 38%;"></div>
-            </div>
-          </div>
-
-          <p class="rodape-card">Tabelas: agendamento, servicos</p>
         </div>
 
-        <div class="card-lateral">
-          <div class="card-lateral-header">
-            <h3>Status de hoje</h3>
-          </div>
+      } @else {
 
-          <div class="lista-status">
-            <div class="linha-status">
-              <span class="badge-status badge-verde">Concluídos</span>
-              <span class="numero-status">4</span>
-            </div>
+        <p class="sem-agendamentos">
+          Nenhum agendamento para hoje.
+        </p>
 
-            <div class="linha-status">
-              <span class="badge-status badge-azul">Agendados</span>
-              <span class="numero-status">7</span>
-            </div>
+      }
 
-            <div class="linha-status">
-              <span class="badge-status badge-vermelho">Cancelados</span>
-              <span class="numero-status">1</span>
-            </div>
-          </div>
-
-          <p class="rodape-card">Campo: agendamento.status</p>
-        </div>
-      </div>
     </div>
-    <br>
-  </main>
-</body>
-</html>
+
+    <div class="coluna-direita">
+
+      <div class="card-lateral">
+
+        <div class="card-lateral-header">
+          <h2>Status de hoje</h2>
+        </div>
+
+        <div class="linha-status">
+          <span>Agendados</span>
+          <strong class="numero-status">
+            {{ agendamentosAtivosHoje() }}
+          </strong>
+        </div>
+
+        <div class="linha-status">
+          <span>Concluídos</span>
+          <strong class="numero-status">
+            {{ agendamentosHoje().filter(a => a.status === 'CONCLUIDO').length }}
+          </strong>
+        </div>
+
+        <div class="linha-status">
+          <span>Cancelados</span>
+          <strong class="numero-status">
+            {{ agendamentosCanceladosHoje() }}
+          </strong>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

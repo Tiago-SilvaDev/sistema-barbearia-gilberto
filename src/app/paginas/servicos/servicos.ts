@@ -22,3 +22,4 @@ export class Servicos {
 
   servicos = toSignal(this.servicoService.listar(), { initialValue: [] });
 }
+

@@ -1,42 +1,61 @@
-
-
 <div class="login-container">
   <mat-card class="login-card">
 
-    <div >
-        <h1 >Login</h1>
-        <mat-divider></mat-divider>
-      </div>
+    <div>
+      <h1>Login</h1>
+      <mat-divider></mat-divider>
+    </div>
 
-    <form>
+    <form [formGroup]="login" (ngSubmit)="entrar()">
+
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
-        <mat-label>Usuário</mat-label>
+        <mat-label>E-mail</mat-label>
         <mat-icon matPrefix>person</mat-icon>
-        <input matInput type="text" id="usuario" placeholder="email ou nome de usuário" autocomplete="username" />
+
+        <input
+          matInput
+          type="email"
+          formControlName="email"
+          placeholder="Digite seu e-mail"
+          autocomplete="username"
+        />
       </mat-form-field>
 
-       <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>Senha</mat-label>
         <mat-icon matPrefix>lock</mat-icon>
-        <input matInput
-               [type]="ocultarSenha() ? 'password' : 'text'"
-               id="senha"
-               placeholder="digite sua senha"
-               autocomplete="current-password" />
-        <button mat-icon-button matSuffix type="button"
-                (click)="ocultarSenha.set(!ocultarSenha())"
-                aria-label="Mostrar ou ocultar senha">
-          <mat-icon>{{ ocultarSenha() ? 'visibility_off' : 'visibility' }}</mat-icon>
+
+        <input
+          matInput
+          [type]="ocultarSenha() ? 'password' : 'text'"
+          formControlName="senha"
+          placeholder="Digite sua senha"
+          autocomplete="current-password"
+        />
+
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="ocultarSenha.set(!ocultarSenha())"
+          aria-label="Mostrar ou ocultar senha"
+        >
+          <mat-icon>
+            {{ ocultarSenha() ? 'visibility_off' : 'visibility' }}
+          </mat-icon>
         </button>
       </mat-form-field>
 
-      <button mat-flat-button type="submit" class="botao">Entrar</button>
+      <button mat-flat-button type="submit" class="botao">
+        Entrar
+      </button>
+
     </form>
 
-      <p class="link">
-        Não possui uma conta?
-        <a routerLink="/cadastro">Cadastre-se</a>
-      </p>
+    <p class="link">
+      Não possui uma conta?
+      <a routerLink="/cadastro">Cadastre-se</a>
+    </p>
 
   </mat-card>
 </div>

@@ -1,0 +1,32 @@
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+
+export interface LoginDados {
+  email: string;
+  senha: string;
+}
+
+export interface LoginResposta {
+  token: string;
+  id: number;
+  nome: string;
+  email: string;
+  perfil: string;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class LoginService {
+
+  private http = inject(HttpClient);
+
+  private API = 'http://localhost:8080/api/usuarios/login';
+
+  autenticar(dados: LoginDados) {
+    return this.http.post<LoginResposta>(this.API, dados);
+  }
+
+
+
+}

@@ -1,73 +1,217 @@
 <div class="pagina-agendar">
   <div class="agendar-container">
-    <h1>Agendar horário</h1>
 
-    <mat-stepper orientation="horizontal">
+<h1>Agendar horário</h1>
 
-      <mat-step label="Serviço">
-        <div class="opcoes">
-          @for (s of servicos(); track s.id) {
-            <mat-card class="opcao">
-              <h3>{{ s.nome }}</h3>
-              <p>{{ s.duracaoMinutos }} min</p>
-              <strong>{{ s.preco | currency:'BRL' }}</strong>
-            </mat-card>
-          }
-        </div>
-        <div class="acoes">
-          <button mat-flat-button class="botao" matStepperNext>Próximo</button>
-        </div>
-      </mat-step>
+<mat-stepper>
 
-      <mat-step label="Profissional">
-        <div class="opcoes">
-          @for (p of profissionais(); track p.id) {
-            <mat-card class="opcao">
-              <mat-icon>person</mat-icon>
-              <h3>{{ p.nome }}</h3>
-            </mat-card>
-          }
-        </div>
-        <div class="acoes">
-          <button mat-button matStepperPrevious>Voltar</button>
-          <button mat-flat-button class="botao" matStepperNext>Próximo</button>
-        </div>
-      </mat-step>
+  <!-- ETAPA 1: SERVIÇO -->
+  <mat-step label="Serviço">
 
-      <mat-step label="Data e horário">
-        <mat-form-field appearance="outline">
-          <mat-label>Data</mat-label>
-          <input matInput [matDatepicker]="picker" [min]="hoje" />
-          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-          <mat-datepicker #picker></mat-datepicker>
-        </mat-form-field>
+    <div class="opcoes">
 
-        <div class="horarios">
-          @for (h of horarios; track h) {
-            <button mat-stroked-button type="button">{{ h }}</button>
-          }
-        </div>
-        <div class="acoes">
-          <button mat-button matStepperPrevious>Voltar</button>
-          <button mat-flat-button class="botao" matStepperNext>Próximo</button>
-        </div>
-      </mat-step>
+      @for (s of servicos(); track s.id) {
+        <mat-card
+          class="opcao"
+          [class.selecionada]="servicoEscolhido() === s.id"
+          (click)="escolherServico(s.id)">
 
-      <mat-step label="Confirmação">
-        <mat-card class="resumo">
-          <h2>Resumo do agendamento</h2>
-          <p><strong>Serviço:</strong> Corte masculino</p>
-          <p><strong>Profissional:</strong> Carlos</p>
-          <p><strong>Data:</strong> 10/12/2026</p>
-          <p><strong>Horário:</strong> 14:00</p>
-          <p><strong>Valor:</strong> R$ 40,00</p>
+          <h3>{{ s.nome }}</h3>
+          <p>{{ s.duracaoMinutos }} min</p>
+          <strong>{{ s.preco | currency:'BRL' }}</strong>
+
         </mat-card>
-        <div class="acoes">
-          <button mat-button matStepperPrevious>Voltar</button>
-          <button mat-flat-button class="botao" type="button">Confirmar</button>
-        </div>
-      </mat-step>
+      }
 
-    </mat-stepper>
+    </div>
+
+    <div class="acoes">
+      <button
+        mat-flat-button
+        class="botao"
+        matStepperNext
+        [disabled]="!servicoEscolhido()">
+        Próximo
+      </button>
+    </div>
+
+  </mat-step>
+
+
+  <!-- ETAPA 2: PROFISSIONAL -->
+  <mat-step label="Profissional">
+
+    <div class="opcoes">
+
+      @for (p of profissionais(); track p.id) {
+        <mat-card
+          class="opcao"
+          [class.selecionada]="profissionalEscolhido() === p.id"
+          (click)="escolherProfissional(p.id)">
+
+          <mat-icon>person</mat-icon>
+          <h3>{{ p.nome }}</h3>
+
+        </mat-card>
+      } @empty {
+        <p>Escolha um serviço primeiro.</p>
+      }
+
+    </div>
+
+    <div class="acoes">
+
+      <button mat-button matStepperPrevious>
+        Voltar
+      </button>
+
+      <button
+        mat-flat-button
+        class="botao"
+        matStepperNext
+        [disabled]="!profissionalEscolhido()">
+        Próximo
+      </button>
+
+    </div>
+
+  </mat-step>
+
+
+  <!-- ETAPA 3: DATA E HORÁRIO -->
+  <mat-step label="Data e horário">
+
+    <h3>Escolha uma data</h3>
+
+    <mat-form-field>
+      <mat-label>Data do agendamento</mat-label>
+
+      <input
+        matInput
+        [matDatepicker]="picker"
+        [min]="hoje"
+        (dateChange)="dataEscolhida.set($event.value); buscarHorariosDisponiveis()">
+
+      <mat-datepicker-toggle
+        matIconSuffix
+        [for]="picker">
+      </mat-datepicker-toggle>
+
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    @if (dataEscolhida()) {
+      <p>
+        Data selecionada:
+        {{ dataEscolhida() | date:'dd/MM/yyyy' }}
+      </p>
+    }
+
+    <h3>Escolha um horário</h3>
+
+    <div class="horarios">
+
+      @for (horario of horarios(); track horario) {
+        <button
+          mat-stroked-button
+          [class.selecionado]="horarioEscolhido() === horario"
+          (click)="horarioEscolhido.set(horario)">
+
+          {{ horario.substring(0, 5) }}
+
+        </button>
+      }
+
+    </div>
+
+    <div class="acoes">
+
+      <button mat-button matStepperPrevious>
+        Voltar
+      </button>
+
+      <button
+        mat-flat-button
+        class="botao"
+        matStepperNext
+        [disabled]="!dataEscolhida() || !horarioEscolhido()">
+        Próximo
+      </button>
+
+    </div>
+
+  </mat-step>
+
+
+  <!-- ETAPA 4: CONFIRMAÇÃO -->
+   <mat-step label="Confirmação">
+
+    <h2>Confirme seu agendamento</h2>
+
+    <div class="resumo">
+
+      <h3>Resumo do agendamento</h3>
+
+      @if (servicoEscolhido(); as idServico) {
+        <p>
+          Serviço:
+          {{ servicos().find(s => s.id === idServico)?.nome }}
+        </p>
+
+        <p>
+          Valor:
+          {{ servicos().find(s => s.id === idServico)?.preco | currency:'BRL' }}
+        </p>
+      }
+
+      @if (profissionalEscolhido(); as idProfissional) {
+        <p>
+          Profissional:
+          {{ profissionais().find(p => p.id === idProfissional)?.nome }}
+        </p>
+      }
+
+      <p>
+        Data:
+        {{ dataEscolhida() | date:'dd/MM/yyyy' }}
+      </p>
+
+      <p>
+        Horário:
+        {{ horarioEscolhido()?.substring(0,5) }}
+      </p>
+
+    </div>
+
+    <div class="acoes">
+
+      <button mat-button matStepperPrevious>
+        Voltar
+      </button>
+
+        <button
+          mat-flat-button
+          class="botao"
+          type="button"
+          (click)="confirmarAgendamento()">
+          Confirmar agendamento
+        </button>
+        @if (mensagemErro()) {
+          <div class="mensagem-erro">
+            {{ mensagemErro() }}
+          </div>
+        }
+        @if (mensagemSucesso()) {
+          <div class="mensagem-sucesso">
+            {{ mensagemSucesso() }}
+          </div>
+}
+
+    </div>
+
+  </mat-step>
+
+</mat-stepper>
+
   </div>
 </div>

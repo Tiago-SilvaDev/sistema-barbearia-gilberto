@@ -1,42 +1,134 @@
 <div class="pagina-agendamentos">
   <div class="agendamentos-container">
-    <h1>Meus agendamentos</h1>
 
-    <div class="lista">
-      @for (a of agendamentos; track $index) {
-        <mat-card class="agendamento-card">
+<h1>Meus agendamentos</h1>
 
-          <div class="topo">
-            <h2>{{ a.servico }}</h2>
-            <span class="status"
-                  [class.agendado]="a.status === 'AGENDADO'"
-                  [class.concluido]="a.status === 'CONCLUIDO'"
-                  [class.cancelado]="a.status === 'CANCELADO'">
-              {{ a.status }}
-            </span>
-          </div>
+@if (mensagemSucesso()) {
+  <div class="mensagem-sucesso">
+    {{ mensagemSucesso() }}
+  </div>
+}
 
-          <div class="detalhes">
-            <span><mat-icon>person</mat-icon> {{ a.profissional }}</span>
-            <span><mat-icon>event</mat-icon> {{ a.data }}</span>
-            <span><mat-icon>schedule</mat-icon> {{ a.horario }}</span>
-            <span class="preco">{{ a.preco | currency:'BRL' }}</span>
-          </div>
+<div class="lista">
+  @for (a of agendamentos(); track a.id) {
+    <mat-card class="agendamento-card">
 
-          @if (a.status === 'AGENDADO') {
-            <div class="acoes">
-              <button mat-stroked-button class="botao-contorno" type="button">Cancelar</button>
+      <div class="topo">
+        <h2>{{ buscarNomeServico(a.servicoId) }}</h2>
+
+        <span
+          class="status"
+          [class.agendado]="a.status === 'AGENDADO'"
+          [class.concluido]="a.status === 'CONCLUIDO'"
+          [class.cancelado]="a.status === 'CANCELADO'">
+          {{ a.status }}
+        </span>
+      </div>
+
+      <div class="detalhes">
+
+        <span>
+          <mat-icon>person</mat-icon>
+          Profissional: {{ buscarNomeProfissional(a.profissionalId) }}
+        </span>
+
+        <span>
+          <mat-icon>event</mat-icon>
+          {{ a.dataHoraInicio | date:'dd/MM/yyyy' }} às
+          {{ a.dataHoraInicio | date:'HH:mm' }}
+        </span>
+
+      </div>
+
+      @if (a.status === 'AGENDADO') {
+        <div class="acoes">
+
+          <button
+            mat-stroked-button
+            class="botao-contorno"
+            type="button"
+            (click)="remarcarAgendamento(a)">
+            Remarcar
+          </button>
+
+          <button
+            mat-stroked-button
+            class="botao-contorno"
+            type="button"
+            (click)="cancelarAgendamento(a.id)">
+            Cancelar
+          </button>
+
+          @if (agendamentoRemarcando() === a.id) {
+            <div class="remarcar-formulario">
+
+              <mat-form-field appearance="outline">
+                <mat-label>Nova data</mat-label>
+
+                <input
+                  matInput
+                  [matDatepicker]="pickerRemarcar"
+                  [min]="hoje"
+                  (dateChange)="selecionarNovaData($event.value)">
+
+                <mat-datepicker-toggle
+                  matIconSuffix
+                  [for]="pickerRemarcar">
+                </mat-datepicker-toggle>
+
+                <mat-datepicker #pickerRemarcar></mat-datepicker>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Novo horário</mat-label>
+
+                <mat-select
+                  [value]="novoHorario()"
+                  (selectionChange)="novoHorario.set($event.value)">
+
+                  @for (horario of horariosDisponiveis(); track horario) {
+                    <mat-option [value]="horario">
+                      {{ horario }}
+                    </mat-option>
+                  }
+
+                </mat-select>
+              </mat-form-field>
+
+              @if (buscouHorarios() && horariosDisponiveis().length === 0) {
+                <p class="mensagem-erro">
+                  Não existem horários disponíveis para esta data.
+                  Escolha outro dia.
+                </p>
+              }
+
+              <button
+                mat-flat-button
+                type="button"
+                (click)="confirmarRemarcacao()">
+                Confirmar nova data
+              </button>
+
             </div>
           }
 
-        </mat-card>
-      } @empty {
-        <p class="vazio">Você ainda não tem agendamentos.</p>
+        </div>
       }
-    </div>
 
-    <div class="novo">
-      <button mat-flat-button class="botao" routerLink="/agendar">Novo agendamento</button>
-    </div>
+    </mat-card>
+  } @empty {
+    <p class="vazio">Você ainda não tem agendamentos.</p>
+  }
+</div>
+
+<div class="novo">
+  <button
+    mat-flat-button
+    class="botao"
+    routerLink="/agendar">
+    Novo agendamento
+  </button>
+</div>
+
   </div>
 </div>

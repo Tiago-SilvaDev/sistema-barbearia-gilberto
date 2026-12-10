@@ -1,5 +1,5 @@
 import { ServicoService } from './../../services/servico';
-import { Component, inject } from '@angular/core';
+import { Component, inject ,signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatStepperModule } from '@angular/material/stepper';
@@ -11,6 +11,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { ProfissionalService } from '../../services/profissional';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { Profissional } from '../../models/profissional';
+import { DatePipe } from '@angular/common';
+import { AgendamentoService } from '../../services/agendamento';
 
 
 @Component({
@@ -18,22 +21,121 @@ import { toSignal } from '@angular/core/rxjs-interop';
   providers: [provideNativeDateAdapter()],
   imports: [
     CurrencyPipe, MatStepperModule, MatButtonModule, MatCardModule,
-    MatDatepickerModule, MatFormFieldModule, MatInputModule, MatIconModule,
+    MatDatepickerModule, MatFormFieldModule, MatInputModule, MatIconModule,DatePipe
   ],
   templateUrl: './agendar.html',
   styleUrl: './agendar.css',
 })
 export class Agendar {
 
+  private agendamentoService = inject(AgendamentoService)
   private servicoService = inject(ServicoService);
   private profissionalService = inject(ProfissionalService)
+
 
   hoje = new Date()
 
   servicos = toSignal(this.servicoService.listar(),{ initialValue: []});
+  profissionais = signal<Profissional[]>([]);
 
-  profissionais = toSignal(this.profissionalService.Listar(), {initialValue: []});
+  servicoEscolhido = signal<number | null>(null);
+  profissionalEscolhido = signal <number | null>(null)
 
-  horarios = ['9:30','10:30','11:30'];
+  horarios = signal<string[]>([]);
 
+
+  buscarHorariosDisponiveis() {
+
+  const profissionalId = this.profissionalEscolhido();
+  const servicoId = this.servicoEscolhido();
+  const data = this.dataEscolhida();
+
+  if (!profissionalId || !servicoId || !data) {
+    return;
+  }
+
+  const dataFormatada =
+    `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, '0')}-${String(data.getDate()).padStart(2, '0')}`;
+
+  this.agendamentoService.buscarDisponibilidade(
+    profissionalId,
+    servicoId,
+    dataFormatada
+  ).subscribe({
+    next: (horarios) => {
+      this.horarios.set(horarios);
+      console.log('Horários disponíveis:', horarios);
+    },
+    error: (erro) => {
+      console.error('Erro ao buscar horários:', erro);
+    }
+  });
+}
+
+  escolherProfissional(id: number) {
+  this.profissionalEscolhido.set(id);
+  }
+  escolherServico(id: number ){
+
+    this.servicoEscolhido.set(id)
+    this.profissionalEscolhido.set(null)
+    this.profissionalService.listarPorServico(id)
+      .subscribe(lista => this.profissionais.set(lista))
+
+  }
+
+  dataEscolhida = signal<Date | null>(null)
+
+  horarioEscolhido = signal<string | null>(null)
+  mensagemErro = signal<string | null>(null)
+  mensagemSucesso = signal<string | null>(null);
+
+  confirmarAgendamento() {
+
+    const data = this.dataEscolhida()!;
+    const horario = this.horarioEscolhido()!;
+    const [hora, minuto] = horario.split(':');
+
+    const horarioFormatado =
+  `${hora.padStart(2, '0')}:${minuto}`;
+
+    const dataHoraInicio =
+      `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, '0')}-${String(data.getDate()).padStart(2, '0')}T${horarioFormatado}:00`;
+
+      const dadosAgendamento = {
+      servicoId: this.servicoEscolhido(),
+      profissionalId: this.profissionalEscolhido(),
+      dataHoraInicio: dataHoraInicio
+    };
+
+    this.agendamentoService.agendar(dadosAgendamento)
+    .subscribe({
+      next: (resposta) => {
+        this.mensagemSucesso.set("Agendamento realizado com sucesso!");
+        this.buscarHorariosDisponiveis();
+        this.horarioEscolhido.set(null);
+        setTimeout(() => {
+          this.mensagemSucesso.set(null);
+        }, 3000);
+      },
+      error: (erro) => {
+
+        if (erro.status === 409) {
+          this.mensagemErro.set(erro.error);
+          console.log(erro.status);
+          console.log(erro.error);
+        } else {
+          console.log(erro.status);
+          console.log(erro.error);
+          this.mensagemErro.set('Ocorreu um erro ao realizar o agendamento.');
+        }
+        setTimeout(()=>{
+          this.mensagemErro.set(null);
+
+        },3000)
+
+      }
+    });
+
+  }
 }

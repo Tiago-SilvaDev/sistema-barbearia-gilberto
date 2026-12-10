@@ -13,4 +13,8 @@ export class ProfissionalService {
     return this.http.get<Profissional[]>('http://localhost:8080/api/profissionais')
   }
 
+  listarPorServico(servicoId: number): Observable<Profissional[]>{
+    return this.http.get<Profissional[]>(`http://localhost:8080/api/profissionais?servicoId=${servicoId}`)
+  }
+
 }

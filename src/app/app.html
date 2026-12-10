@@ -1,4 +1,5 @@
 <mat-toolbar class="toolbar">
+
   <mat-icon>content_cut</mat-icon>
   <span class="titulo-toolbar">Barbearia do Gilberto</span>
   <mat-icon>content_cut</mat-icon>
@@ -8,9 +9,18 @@
   <a mat-button routerLink="/">Início</a>
   <a mat-button routerLink="/servicos">Serviços</a>
   <a mat-button routerLink="/agendar">Agendar</a>
-  <a mat-button routerLink="/login">Entrar</a>
-  <a mat-button routerLink="/cadastro">Cadastrar</a>
-  <a mat-button routerLink="/perfil">Perfil</a>
-</mat-toolbar>
 
+  <!-- Menu Conta -->
+  <button mat-button [matMenuTriggerFor]="menuConta">
+    Conta
+    <mat-icon>arrow_drop_down</mat-icon>
+  </button>
+
+  <mat-menu #menuConta="matMenu">
+    <a mat-menu-item routerLink="/login">Entrar</a>
+    <a mat-menu-item routerLink="/cadastro">Cadastrar</a>
+    <a mat-menu-item routerLink="/perfil">Perfil</a>
+  </mat-menu>
+
+</mat-toolbar>
 <router-outlet />

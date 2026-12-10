@@ -5,7 +5,7 @@
 
 .pagina-agendar {
   min-height: 100vh;
-  background-color: #1e1e1e;
+  background: #1e1e1e;
   box-sizing: border-box;
 }
 
@@ -21,15 +21,23 @@ h1 {
   margin-bottom: 16px;
 }
 
+h3,
+.resumo h2 {
+  color: #d4af37;
+}
+
 mat-stepper {
   background: transparent;
+  color: #fff;
   --mat-stepper-container-color: transparent;
-  --mat-stepper-header-label-text-color: #aaa;
+  --mat-stepper-header-label-text-color: #fff;
   --mat-stepper-header-selected-state-label-text-color: #d4af37;
   --mat-stepper-header-icon-background-color: #d4af37;
   --mat-stepper-header-icon-foreground-color: #000;
   --mat-stepper-header-selected-state-icon-background-color: #d4af37;
   --mat-stepper-header-selected-state-icon-foreground-color: #000;
+  --mat-stepper-header-done-state-icon-background-color: #d4af37;
+  --mat-stepper-header-done-state-icon-foreground-color: #000;
 }
 
 .opcoes {
@@ -43,14 +51,13 @@ mat-stepper {
   padding: 16px;
   text-align: center;
   cursor: pointer;
-  background-color: #2a2a2a;
+  background: #2a2a2a;
   color: #fff;
   border: 2px solid transparent;
 }
 
 .opcao h3 {
   margin: 4px 0;
-  color: #d4af37;
 }
 
 .opcao.selecionada {
@@ -69,21 +76,58 @@ mat-stepper {
   border-color: #d4af37;
 }
 
-.resumo {
-  padding: 20px;
-  margin: 16px 0;
-  background-color: #2a2a2a;
-  color: #fff;
+.horarios button.selecionado {
+  background-color: #d4af37;
+  color: #000;
+  border-color: #d4af37;
 }
 
-.resumo h2 {
+.resumo {
+  padding: 28px;
+  margin: 24px auto;
+  max-width: 550px;
+  background: #2a2a2a;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.resumo h3 {
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d4af37;
+}
+
+.resumo p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  margin: 0;
+  border-bottom: 1px solid #444;
+  font-size: 15px;
+}
+
+.resumo p:last-child {
+  border-bottom: none;
+}
+
+mat-step h2 {
+  text-align: center;
   color: #d4af37;
+  font-size: 25px;
+  margin: 24px 0;
 }
 
 .acoes {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
+  margin-top: 24px;
 }
 
 .acoes button[mat-button] {
@@ -94,4 +138,59 @@ mat-stepper {
   --mat-button-filled-container-color: #d4af37;
   --mat-button-filled-label-text-color: #000;
   --mat-button-filled-hover-container-color: #e6c14a;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.pagina-agendar p {
+  color: #fff;
+}
+
+.pagina-agendar mat-form-field {
+  width: 260px;
+  margin: 12px 0;
+}
+
+/* Campo de data */
+:host ::ng-deep .mat-mdc-text-field-wrapper {
+  background: #2a2a2a !important;
+}
+
+:host ::ng-deep .mat-mdc-input-element {
+  color: #fff !important;
+  caret-color: #d4af37;
+}
+
+:host ::ng-deep .mat-mdc-floating-label,
+:host ::ng-deep .mat-datepicker-toggle {
+  color: #d4af37 !important;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .agendar-container {
+    padding: 12px;
+  }
+
+  .resumo {
+    padding: 18px;
+  }
+
+  .resumo p {
+    font-size: 14px;
+  }
+
+  .acoes {
+    flex-wrap: wrap;
+  }
+}
+
+.mensagem-erro {
+  background-color: #3b1717;
+  color: #ff6b6b;
+  border: 1px solid #ff6b6b;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+  text-align: center;
 }

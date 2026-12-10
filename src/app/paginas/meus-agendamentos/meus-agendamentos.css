@@ -113,3 +113,27 @@ h1 {
   --mat-button-outlined-label-text-color: #e57373;
   --mat-button-outlined-outline-color: #e57373;
 }
+
+.mensagem-sucesso {
+  background-color: #1b3d2a;
+  color: #7ee2a8;
+  border: 1px solid #2e8b57;
+  padding: 14px 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+  text-align: center;
+  font-weight: 500;
+  animation: aparecer 0.3s ease-in-out;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

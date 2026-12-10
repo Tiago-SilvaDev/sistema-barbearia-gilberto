@@ -1,4 +1,4 @@
-
+import { Router } from '@angular/router';
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -23,6 +23,7 @@ import { Cadastro as CadastroModel } from '../../models/cadastro';
 })
 export class Cadastro {
 
+  private router = inject(Router)
   private cadastroService = inject(CadastroService);
 
   ocultarSenha = signal(true);
@@ -62,19 +63,26 @@ export class Cadastro {
     nomeCompleto,
     email,
     telefone,
-    senhaHash:senha
+    senhaHash: senha
   };
 
   this.cadastroService.cadastrar(dados).subscribe({
-    next: (resposta) => {
-      console.log('Cadastro realizado!', resposta);
+
+    next: () => {
+      alert('Cadastro realizado com sucesso!');
+      this.router.navigate(['/login']);
     },
+
     error: (erro) => {
       console.error('Erro ao cadastrar:', erro);
+      alert('Não foi possível realizar o cadastro.');
     }
+
   });
 
 }
 
-
 }
+
+
+
