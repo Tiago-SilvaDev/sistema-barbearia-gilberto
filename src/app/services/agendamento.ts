@@ -8,7 +8,7 @@ import { Subject, tap } from 'rxjs';
 export class AgendamentoService {
 
   private http = inject(HttpClient);
-  private API = 'http://localhost:8080/api/agendamentos';
+  private API = 'https://barbearia-gilberto-backend-production.up.railway.app/api/agendamentos';
 
   private atualizarDados = new Subject<void>();
 

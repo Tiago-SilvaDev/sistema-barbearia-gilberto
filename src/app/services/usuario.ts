@@ -7,7 +7,7 @@ import { Usuario } from "../models/usuario";
 export class UsuarioService{
 
   private http = inject(HttpClient)
-  private API = 'http://localhost:8080/api/usuarios';
+  private API = 'https://barbearia-gilberto-backend-production.up.railway.app/api/usuarios';
 
 
 
@@ -19,13 +19,13 @@ export class UsuarioService{
 
   buscarTotalClientes() {
     return this.http.get<number>(
-      'http://localhost:8080/api/usuarios/total-clientes'
+      'https://barbearia-gilberto-backend-production.up.railway.app/api/usuarios/total-clientes'
     );
   }
 
   buscarNovosClientesNoMes() {
     return this.http.get<number>(
-      'http://localhost:8080/api/usuarios/novos-clientes-mes'
+      'https://barbearia-gilberto-backend-production.up.railway.app/api/usuarios/novos-clientes-mes'
     );
   }
   buscarPorId(id: number) {

@@ -10,11 +10,11 @@ export class ProfissionalService {
 
   Listar(): Observable<Profissional[]>{
 
-    return this.http.get<Profissional[]>('http://localhost:8080/api/profissionais')
+    return this.http.get<Profissional[]>('https://barbearia-gilberto-backend-production.up.railway.app/api/profissionais')
   }
 
   listarPorServico(servicoId: number): Observable<Profissional[]>{
-    return this.http.get<Profissional[]>(`http://localhost:8080/api/profissionais?servicoId=${servicoId}`)
+    return this.http.get<Profissional[]>(`https://barbearia-gilberto-backend-production.up.railway.app/api/profissionais?servicoId=${servicoId}`)
   }
 
 }

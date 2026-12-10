@@ -7,7 +7,7 @@ import { HttpClient } from '@angular/common/http';
 @Injectable({ providedIn: 'root' })
 export class ServicoService {
 
-  private readonly API = 'http://localhost:8080/api/servicos'
+  private readonly API = 'https://barbearia-gilberto-backend-production.up.railway.app/api/servicos'
   private http = inject(HttpClient);
 
   listar(): Observable<Servico[]>{

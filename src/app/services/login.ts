@@ -21,7 +21,7 @@ export class LoginService {
 
   private http = inject(HttpClient);
 
-  private API = 'http://localhost:8080/api/usuarios/login';
+  private API = 'https://barbearia-gilberto-backend-production.up.railway.app/api/usuarios/login';
 
   autenticar(dados: LoginDados) {
     return this.http.post<LoginResposta>(this.API, dados);
