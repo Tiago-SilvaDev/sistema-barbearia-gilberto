@@ -40,4 +40,14 @@ export class LoginService {
   atualizarLogin() {
     this.estaLogado.set(true);
   }
+
+
+  sair(): void {
+  sessionStorage.removeItem('token');
+  sessionStorage.removeItem('usuarioId');
+  sessionStorage.removeItem('nomeUsuario');
+  sessionStorage.removeItem('perfilUsuario');
+
+  this.estaLogado.set(false);
+}
 }

@@ -44,6 +44,11 @@
         <mat-icon>person</mat-icon>
         Perfil
       </a>
+
+      <button mat-menu-item (click)="sair()">
+        <mat-icon>logout</mat-icon>
+        Sair
+      </button>
     } @else {
       <a mat-menu-item routerLink="/login">
         <mat-icon>login</mat-icon>
@@ -85,6 +90,11 @@
         <mat-icon>person</mat-icon>
         Perfil
       </a>
+
+      <button mat-menu-item (click)="sair()">
+        <mat-icon>logout</mat-icon>
+        Sair
+      </button>
     } @else {
       <a mat-menu-item routerLink="/login">
         <mat-icon>login</mat-icon>
