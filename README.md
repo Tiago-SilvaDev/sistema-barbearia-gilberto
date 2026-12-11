@@ -1,24 +1,188 @@
-# BarbeariaGilberto
+# ✂️ Barbearia do Gilberto — Front-end
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+**Aplicação web para agendamento e gerenciamento de serviços de barbearia.**
 
-## Development server
+Interface desenvolvida com Angular e TypeScript, integrada a uma API REST construída com Java e Spring Boot.
 
-To start a local development server, run:
+O sistema permite que clientes realizem agendamentos de forma prática, consultem serviços e profissionais e acompanhem seus horários. Também oferece uma área administrativa com funcionalidades de gestão.
+
+<p align="center">
+  <a href="https://sistema-barbearia-gilberto.vercel.app/">
+    <strong>🌐 Acessar aplicação publicada</strong>
+  </a>
+</p>
+
+---
+
+## 📸 Demonstração
+
+> Imagens da aplicação serão adicionadas nesta seção.
+
+Sugestão de capturas:
+- Página inicial.
+- Listagem de serviços.
+- Tela de agendamento.
+- Meus agendamentos.
+- Painel administrativo.
+
+---
+
+## 🚀 Funcionalidades
+
+### Área do cliente
+
+- Cadastro de usuários.
+- Login e autenticação.
+- Consulta de serviços e preços.
+- Visualização de profissionais.
+- Consulta de horários disponíveis.
+- Agendamento de serviços.
+- Visualização dos próprios agendamentos.
+- Cancelamento de agendamentos.
+- Reagendamento.
+- Consulta e atualização do perfil.
+
+### Área administrativa
+
+- Painel administrativo.
+- Visualização da agenda do dia.
+- Consulta de agendamentos.
+- Consulta de clientes.
+- Indicadores de novos clientes.
+- Acompanhamento de faturamento.
+
+### Experiência do usuário
+
+- Interface responsiva.
+- Navegação adaptada ao perfil do usuário.
+- Componentes do Angular Material.
+- Identidade visual com tema escuro e detalhes dourados.
+- Integração com API REST.
+
+---
+
+## 🛠️ Tecnologias utilizadas
+
+| Tecnologia | Finalidade |
+|---|---|
+| Angular | Desenvolvimento da aplicação |
+| TypeScript | Linguagem principal |
+| Angular Material | Componentes de interface |
+| HTML5 | Estrutura das páginas |
+| CSS3 | Estilização e responsividade |
+| RxJS | Programação reativa |
+| Git | Controle de versão |
+
+---
+
+## 🏗️ Arquitetura
+
+O front-end utiliza uma arquitetura baseada em componentes e serviços do Angular.
+
+As responsabilidades são organizadas da seguinte maneira:
+
+- **Components:** responsáveis pela interface e interação com o usuário.
+- **Services:** centralizam a comunicação com a API.
+- **Routes:** organizam a navegação entre páginas.
+- **Guards:** controlam o acesso às rotas protegidas.
+- **Interfaces e Models:** definem a estrutura dos dados utilizados pela aplicação.
+
+### Integração
+
+A aplicação realiza requisições HTTP para consumir os recursos disponibilizados pelo back-end.
+
+```mermaid
+flowchart LR
+    A[Usuário] --> B[Angular]
+    B --> C[Components]
+    C --> D[Services]
+    D -->|HTTP| E[API REST]
+    E --> D
+    D --> C
+```
+
+---
+
+## ⚙️ Executando localmente
+
+### Pré-requisitos
+
+- Node.js
+- npm
+- Angular CLI
+- Git
+
+### 1. Clonar o repositório
+
+```bash
+git clone URL_DO_REPOSITORIO
+```
+
+### 2. Acessar a pasta
+
+```bash
+cd NOME_DA_PASTA
+```
+
+### 3. Instalar dependências
+
+```bash
+npm install
+```
+
+### 4. Configurar a URL da API
+
+Configure o endereço do back-end no ambiente utilizado pela aplicação.
+
+Para execução local, normalmente será:
+
+```text
+http://localhost:8080
+```
+
+### 5. Executar a aplicação
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+A aplicação estará disponível em:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200
 ```
+
+---
+
+## 🌐 Deploy
+
+O front-end está hospedado na Vercel.
+
+**Aplicação publicada:**
+
+https://sistema-barbearia-gilberto.vercel.app/
+
+---
+
+## 🔗 Projetos relacionados
+
+- **Back-end:** [barbearia-gilberto-backend](https://github.com/Tiago-SilvaDev/barbearia-gilberto-backend)
+
+---
+
+## 👨‍💻 Desenvolvedor
+
+**Tiago da Silva Andrade**
+
+Estudante de Ciência da Computação, interessado em desenvolvimento Full Stack, construção de aplicações web e soluções utilizando Java, Spring Boot e Angular.
+
+[GitHub](https://github.com/Tiago-SilvaDev)
+
+---
+
+<p align="center">
+  Desenvolvido com dedicação e aprendizado contínuo.
+</p>
 
 For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
