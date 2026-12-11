@@ -11,13 +11,17 @@
   <div class="menu-desktop">
 
     <a mat-button routerLink="/">Início</a>
+
     <a mat-button routerLink="/servicos">Serviços</a>
+
     <a mat-button routerLink="/agendar">Agendar</a>
 
-    <a mat-button routerLink="/agendamentos" class="link-toolbar">
-      <mat-icon>calendar_month</mat-icon>
-      Meus Agendamentos
-    </a>
+    @if (estaLogado()) {
+      <a mat-button routerLink="/agendamentos" class="link-toolbar">
+        <mat-icon>calendar_month</mat-icon>
+        Meus Agendamentos
+      </a>
+    }
 
     <button mat-button [matMenuTriggerFor]="menuConta">
       Conta
@@ -30,34 +34,71 @@
     mat-icon-button
     class="menu-mobile"
     [matMenuTriggerFor]="menuMobile">
-
     <mat-icon>menu</mat-icon>
-
   </button>
 
   <mat-menu #menuConta="matMenu">
-    <a mat-menu-item routerLink="/login">Entrar</a>
-    <a mat-menu-item routerLink="/cadastro">Cadastrar</a>
-    <a mat-menu-item routerLink="/perfil">Perfil</a>
+
+    @if (estaLogado()) {
+      <a mat-menu-item routerLink="/perfil">
+        <mat-icon>person</mat-icon>
+        Perfil
+      </a>
+    } @else {
+      <a mat-menu-item routerLink="/login">
+        <mat-icon>login</mat-icon>
+        Entrar
+      </a>
+
+      <a mat-menu-item routerLink="/cadastro">
+        <mat-icon>person_add</mat-icon>
+        Cadastrar
+      </a>
+    }
+
   </mat-menu>
 
   <mat-menu #menuMobile="matMenu">
 
-    <a mat-menu-item routerLink="/">Início</a>
-    <a mat-menu-item routerLink="/servicos">Serviços</a>
-    <a mat-menu-item routerLink="/agendar">Agendar</a>
-
-    <a mat-menu-item routerLink="/agendamentos">
-      <mat-icon>calendar_month</mat-icon>
-      Meus Agendamentos
+    <a mat-menu-item routerLink="/">
+      <mat-icon>home</mat-icon>
+      Início
     </a>
 
-    <a mat-menu-item routerLink="/login">Entrar</a>
-    <a mat-menu-item routerLink="/cadastro">Cadastrar</a>
-    <a mat-menu-item routerLink="/perfil">Perfil</a>
+    <a mat-menu-item routerLink="/servicos">
+      <mat-icon>content_cut</mat-icon>
+      Serviços
+    </a>
+
+    <a mat-menu-item routerLink="/agendar">
+      <mat-icon>event</mat-icon>
+      Agendar
+    </a>
+
+    @if (estaLogado()) {
+      <a mat-menu-item routerLink="/agendamentos">
+        <mat-icon>calendar_month</mat-icon>
+        Meus Agendamentos
+      </a>
+
+      <a mat-menu-item routerLink="/perfil">
+        <mat-icon>person</mat-icon>
+        Perfil
+      </a>
+    } @else {
+      <a mat-menu-item routerLink="/login">
+        <mat-icon>login</mat-icon>
+        Entrar
+      </a>
+
+      <a mat-menu-item routerLink="/cadastro">
+        <mat-icon>person_add</mat-icon>
+        Cadastrar
+      </a>
+    }
 
   </mat-menu>
 
 </mat-toolbar>
 
-<router-outlet />
+<router-outlet></router-outlet>

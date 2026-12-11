@@ -1,16 +1,28 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { RouterOutlet, RouterLink } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { RouterLink } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
+
+import { LoginService } from './services/login';
+
 @Component({
-  imports: [RouterOutlet , MatButtonModule , MatIconModule ,MatToolbarModule , RouterLink , MatMenuModule],
+  imports: [
+    RouterOutlet,
+    MatButtonModule,
+    MatIconModule,
+    MatToolbarModule,
+    RouterLink,
+    MatMenuModule
+  ],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('barbearia-gilberto');
+
+  private loginService = inject(LoginService);
+
+  estaLogado = this.loginService.estaLogado;
 }

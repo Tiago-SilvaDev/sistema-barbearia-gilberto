@@ -1,4 +1,5 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 
 export interface LoginDados {
@@ -20,13 +21,23 @@ export interface LoginResposta {
 export class LoginService {
 
   private http = inject(HttpClient);
+  private platformId = inject(PLATFORM_ID);
+
+  estaLogado = signal(false);
 
   private API = 'https://barbearia-gilberto-backend-production.up.railway.app/api/usuarios/login';
+
+  constructor() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.estaLogado.set(!!sessionStorage.getItem('token'));
+    }
+  }
 
   autenticar(dados: LoginDados) {
     return this.http.post<LoginResposta>(this.API, dados);
   }
 
-
-
+  atualizarLogin() {
+    this.estaLogado.set(true);
+  }
 }
