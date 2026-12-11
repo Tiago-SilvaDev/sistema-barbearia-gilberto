@@ -31,6 +31,8 @@ h1 {
   padding: 20px;
   background-color: #2a2a2a;
   color: #fff;
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 .topo {
@@ -53,6 +55,7 @@ h1 {
   font-size: 0.75rem;
   font-weight: 700;
   color: #000;
+  white-space: nowrap;
 }
 
 .status.agendado {
@@ -89,7 +92,9 @@ h1 {
 .acoes {
   display: flex;
   justify-content: flex-end;
+  gap: 10px;
   margin-top: 16px;
+  flex-wrap: wrap;
 }
 
 .novo {
@@ -126,6 +131,30 @@ h1 {
   animation: aparecer 0.3s ease-in-out;
 }
 
+.remarcar-formulario {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.remarcar-formulario mat-form-field {
+  flex: 1;
+  min-width: 180px;
+}
+
+.remarcar-formulario button {
+  background-color: #d4af37;
+  color: #000;
+}
+
+.mensagem-erro {
+  width: 100%;
+  color: #ff6b6b;
+  text-align: center;
+}
+
 @keyframes aparecer {
   from {
     opacity: 0;
@@ -135,5 +164,131 @@ h1 {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* RESPONSIVIDADE PARA CELULARES */
+@media (max-width: 600px) {
+
+  .pagina-agendamentos {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .agendamentos-container {
+    padding: 24px 16px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+  }
+
+  .lista {
+    gap: 14px;
+  }
+
+  .agendamento-card {
+    width: 100%;
+    padding: 16px;
+  }
+
+  /* Título e status */
+  .topo {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .topo h2 {
+    font-size: 1.05rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .status {
+    font-size: 0.7rem;
+    padding: 5px 9px;
+  }
+
+  /* Informações */
+  .detalhes {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .detalhes span {
+    font-size: 0.9rem;
+    flex-wrap: wrap;
+  }
+
+  /* Botões */
+  .acoes {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .acoes button {
+    width: 100%;
+  }
+
+  /* Formulário de remarcação */
+  .remarcar-formulario {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .remarcar-formulario mat-form-field {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .remarcar-formulario button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .mensagem-sucesso {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+
+  /* Novo agendamento */
+  .novo {
+    width: 100%;
+  }
+
+  .novo button {
+    width: 100%;
+    min-height: 46px;
+  }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 380px) {
+
+  .agendamentos-container {
+    padding: 20px 12px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .agendamento-card {
+    padding: 14px;
+  }
+
+  .topo h2 {
+    font-size: 0.95rem;
+  }
+
+  .status {
+    font-size: 0.65rem;
+    padding: 4px 7px;
+  }
+
+  .detalhes span {
+    font-size: 0.85rem;
   }
 }

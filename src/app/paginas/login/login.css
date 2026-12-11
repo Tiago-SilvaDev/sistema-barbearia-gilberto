@@ -1,15 +1,6 @@
-.toolbar {
-  background: #1e1e1e;
-  color: #d4af37;
-  gap: 12px;
-  justify-content: center; /* centraliza o texto e as duas tesouras */
-  padding-top: 50px;
-}
-
-.titulo-toolbar{
-  position: relative;
-  top: 10px;
-  font-size: 1.8rem;
+:host {
+  display: block;
+  min-height: 100vh;
 }
 
 .login-container {
@@ -19,7 +10,7 @@
   justify-content: center;
   padding: 24px;
   background-color: #1e1e1e;
-
+  box-sizing: border-box;
 }
 
 .login-card {
@@ -29,12 +20,11 @@
   padding: 24px 56px 40px;
   box-sizing: border-box;
   display: flex;
-  flex-direction: column;     /* empilha os itens do card */
+  flex-direction: column;
   justify-content: flex-start;
-  gap: 20px;                  /* espaço entre título, campos e botão */
+  gap: 20px;
   color: #f1f1f1;
   background-color: #2a2a2a;
-
 }
 
 h1 {
@@ -45,7 +35,7 @@ h1 {
 }
 
 mat-form-field {
-  width: 100%;                /* campos ocupam a largura toda */
+  width: 100%;
 }
 
 .botao {
@@ -58,6 +48,7 @@ mat-form-field {
   text-align: center;
   font-size: 1rem;
   margin: 8px 0 0;
+  color: #f1f1f1;
 }
 
 .link a {
@@ -69,4 +60,62 @@ form {
   flex-direction: column;
   gap: 20px;
   margin-top: 20px;
+}
+
+/* RESPONSIVIDADE PARA CELULARES */
+@media (max-width: 600px) {
+
+  .login-container {
+    min-height: calc(100vh - 64px);
+    padding: 20px 16px;
+    align-items: center;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 450px;
+    min-height: auto;
+    padding: 28px 22px;
+    gap: 16px;
+    transform: translateY(-35px);
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  form {
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  .botao {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .link {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 380px) {
+
+  .login-container {
+    padding: 16px 12px;
+  }
+
+  .login-card {
+    padding: 24px 16px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .link {
+    font-size: 0.85rem;
+  }
 }

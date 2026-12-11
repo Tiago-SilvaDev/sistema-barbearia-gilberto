@@ -1,15 +1,21 @@
 :host {
   display: block;
   min-height: 100vh;
+  width: 100%;
+  background-color: #1e1e1e;
+  overflow-x: hidden;
 }
 
 .pagina-perfil {
+  width: 100%;
   min-height: 100vh;
   background-color: #1e1e1e;
   box-sizing: border-box;
+  padding-bottom: 24px;
 }
 
 .perfil-container {
+  width: 100%;
   max-width: 640px;
   margin: 0 auto;
   padding: 24px;
@@ -22,12 +28,17 @@ h1 {
   text-align: center;
   color: #d4af37;
   margin: 0 0 4px;
+  font-size: 32px;
+  line-height: 1.2;
 }
 
 .card {
   padding: 24px;
   background-color: #2a2a2a;
   color: #fff;
+  border-radius: 12px;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .card h2 {
@@ -37,6 +48,7 @@ h1 {
   color: #d4af37;
   font-size: 1.2rem;
   margin: 0 0 16px;
+  flex-wrap: wrap;
 }
 
 .formulario {
@@ -52,10 +64,113 @@ mat-form-field {
 .acoes {
   display: flex;
   justify-content: flex-end;
+  gap: 12px;
 }
 
 .botao {
   --mat-button-filled-container-color: #d4af37;
   --mat-button-filled-label-text-color: #000;
   --mat-button-filled-hover-container-color: #e6c14a;
+}
+
+/* ---------- Celulares ---------- */
+
+@media (max-width: 600px) {
+  .pagina-perfil {
+    padding-bottom: 16px;
+  }
+
+  .perfil-container {
+    padding: 20px 16px;
+    gap: 16px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
+
+  .card h2 {
+    font-size: 1.1rem;
+  }
+
+  .formulario {
+    gap: 12px;
+  }
+
+  .acoes {
+    flex-direction: column;
+  }
+
+  .botao {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+/* ---------- Celulares pequenos ---------- */
+
+@media (max-width: 380px) {
+  .perfil-container {
+    padding: 18px 12px;
+    gap: 14px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .card {
+    padding: 18px 14px;
+  }
+
+  .card h2 {
+    font-size: 17px;
+  }
+}
+/* Correção de largura no celular */
+
+:host,
+.pagina-perfil,
+.perfil-container {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.pagina-perfil {
+  overflow-x: hidden;
+}
+
+.card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.formulario {
+  width: 100%;
+  min-width: 0;
+}
+
+mat-form-field {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .perfil-container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .card {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
 }

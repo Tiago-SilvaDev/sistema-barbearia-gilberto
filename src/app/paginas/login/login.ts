@@ -57,7 +57,7 @@ export class Login {
 
         console.log('Token armazenado:', sessionStorage.getItem('token'));
 
-        alert('Login realizado com sucesso!');
+
 
         if (resposta.perfil === 'ADMIN') {
           this.router.navigate(['/admin/painel']);

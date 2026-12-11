@@ -3,22 +3,27 @@
   color: #d4af37;
   gap: 12px;
   height: 72px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .titulo-toolbar {
-  font-size: 1.5rem;
+  font-size: 2rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .espaco {
   flex: 1;
 }
 
-.toolbar a {
-  color: #d4af37;
+.menu-desktop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-/* Menu Conta */
+.toolbar a,
 .toolbar button {
   color: #d4af37;
 }
@@ -27,24 +32,86 @@
   color: #d4af37;
 }
 
-/* Fundo do menu */
+.menu-mobile {
+  display: none;
+  color: #d4af37;
+}
+
+.icone-logo {
+  flex-shrink: 0;
+}
+
 ::ng-deep .mat-mdc-menu-panel {
   background-color: #2a2a2a !important;
   border: 1px solid #d4af37;
   border-radius: 8px !important;
 }
 
-/* Opções do menu */
 ::ng-deep .mat-mdc-menu-item {
   color: #fff !important;
 }
 
-/* Ícones das opções */
 ::ng-deep .mat-mdc-menu-item mat-icon {
   color: #d4af37 !important;
 }
 
-/* Efeito ao passar o mouse */
 ::ng-deep .mat-mdc-menu-item:hover {
   background-color: #3a3a3a !important;
+}
+
+.link-toolbar {
+  color: #d4af37 !important;
+}
+
+.link-toolbar mat-icon {
+  color: #d4af37 !important;
+}
+
+@media (max-width: 700px) {
+  .toolbar {
+    height: 64px;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 6px;
+    padding: 0 10px;
+    overflow: hidden;
+  }
+
+  .titulo-toolbar {
+    font-size: 1rem;
+    white-space: nowrap;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .icone-logo {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .espaco {
+    flex: 1;
+  }
+
+  .menu-desktop {
+    display: none;
+  }
+
+  .menu-mobile {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .titulo-toolbar {
+    font-size: 1rem;
+  }
+
+  .toolbar {
+    gap: 4px;
+    padding: 0 8px;
+  }
 }

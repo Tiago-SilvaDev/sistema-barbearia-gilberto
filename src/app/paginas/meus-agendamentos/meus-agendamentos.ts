@@ -96,6 +96,10 @@ return this.servicos().find(s => s.id === servicoId)?.nome
 ?? 'Serviço não encontrado';
 }
 
+buscarPrecoServico(servicoId: number): number | null {
+  return this.servicos().find(s => s.id === servicoId)?.preco ?? null;
+}
+
 buscarNomeProfissional(profissionalId: number): string {
 return this.profissionais().find(p => p.id === profissionalId)?.nome
 ?? 'Profissional não encontrado';

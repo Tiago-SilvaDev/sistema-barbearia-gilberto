@@ -1,19 +1,38 @@
 <mat-toolbar class="toolbar">
 
-  <mat-icon>content_cut</mat-icon>
+  <mat-icon class="icone-logo">content_cut</mat-icon>
+
   <span class="titulo-toolbar">Barbearia do Gilberto</span>
-  <mat-icon>content_cut</mat-icon>
+
+  <mat-icon class="icone-logo">content_cut</mat-icon>
 
   <span class="espaco"></span>
 
-  <a mat-button routerLink="/">Início</a>
-  <a mat-button routerLink="/servicos">Serviços</a>
-  <a mat-button routerLink="/agendar">Agendar</a>
+  <div class="menu-desktop">
 
-  <!-- Menu Conta -->
-  <button mat-button [matMenuTriggerFor]="menuConta">
-    Conta
-    <mat-icon>arrow_drop_down</mat-icon>
+    <a mat-button routerLink="/">Início</a>
+    <a mat-button routerLink="/servicos">Serviços</a>
+    <a mat-button routerLink="/agendar">Agendar</a>
+
+    <a mat-button routerLink="/agendamentos" class="link-toolbar">
+      <mat-icon>calendar_month</mat-icon>
+      Meus Agendamentos
+    </a>
+
+    <button mat-button [matMenuTriggerFor]="menuConta">
+      Conta
+      <mat-icon>arrow_drop_down</mat-icon>
+    </button>
+
+  </div>
+
+  <button
+    mat-icon-button
+    class="menu-mobile"
+    [matMenuTriggerFor]="menuMobile">
+
+    <mat-icon>menu</mat-icon>
+
   </button>
 
   <mat-menu #menuConta="matMenu">
@@ -22,5 +41,23 @@
     <a mat-menu-item routerLink="/perfil">Perfil</a>
   </mat-menu>
 
+  <mat-menu #menuMobile="matMenu">
+
+    <a mat-menu-item routerLink="/">Início</a>
+    <a mat-menu-item routerLink="/servicos">Serviços</a>
+    <a mat-menu-item routerLink="/agendar">Agendar</a>
+
+    <a mat-menu-item routerLink="/agendamentos">
+      <mat-icon>calendar_month</mat-icon>
+      Meus Agendamentos
+    </a>
+
+    <a mat-menu-item routerLink="/login">Entrar</a>
+    <a mat-menu-item routerLink="/cadastro">Cadastrar</a>
+    <a mat-menu-item routerLink="/perfil">Perfil</a>
+
+  </mat-menu>
+
 </mat-toolbar>
+
 <router-outlet />

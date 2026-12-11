@@ -1,134 +1,144 @@
 <div class="pagina-agendamentos">
   <div class="agendamentos-container">
 
-<h1>Meus agendamentos</h1>
+    <h1>Meus agendamentos</h1>
 
-@if (mensagemSucesso()) {
-  <div class="mensagem-sucesso">
-    {{ mensagemSucesso() }}
-  </div>
-}
-
-<div class="lista">
-  @for (a of agendamentos(); track a.id) {
-    <mat-card class="agendamento-card">
-
-      <div class="topo">
-        <h2>{{ buscarNomeServico(a.servicoId) }}</h2>
-
-        <span
-          class="status"
-          [class.agendado]="a.status === 'AGENDADO'"
-          [class.concluido]="a.status === 'CONCLUIDO'"
-          [class.cancelado]="a.status === 'CANCELADO'">
-          {{ a.status }}
-        </span>
+    @if (mensagemSucesso()) {
+      <div class="mensagem-sucesso">
+        {{ mensagemSucesso() }}
       </div>
+    }
 
-      <div class="detalhes">
+    <div class="lista">
+      @for (a of agendamentos(); track a.id) {
+        <mat-card class="agendamento-card">
 
-        <span>
-          <mat-icon>person</mat-icon>
-          Profissional: {{ buscarNomeProfissional(a.profissionalId) }}
-        </span>
+          <div class="topo">
+            <h2>{{ buscarNomeServico(a.servicoId) }}</h2>
 
-        <span>
-          <mat-icon>event</mat-icon>
-          {{ a.dataHoraInicio | date:'dd/MM/yyyy' }} às
-          {{ a.dataHoraInicio | date:'HH:mm' }}
-        </span>
+            <span
+              class="status"
+              [class.agendado]="a.status === 'AGENDADO'"
+              [class.concluido]="a.status === 'CONCLUIDO'"
+              [class.cancelado]="a.status === 'CANCELADO'">
+              {{ a.status }}
+            </span>
+          </div>
 
-      </div>
+          <div class="detalhes">
 
-      @if (a.status === 'AGENDADO') {
-        <div class="acoes">
+            <span>
+              <mat-icon>person</mat-icon>
+              Profissional: {{ buscarNomeProfissional(a.profissionalId) }}
+            </span>
 
-          <button
-            mat-stroked-button
-            class="botao-contorno"
-            type="button"
-            (click)="remarcarAgendamento(a)">
-            Remarcar
-          </button>
+            <span>
+              <mat-icon>event</mat-icon>
+              {{ a.dataHoraInicio | date:'dd/MM/yyyy' }} às
+              {{ a.dataHoraInicio | date:'HH:mm' }}
+            </span>
 
-          <button
-            mat-stroked-button
-            class="botao-contorno"
-            type="button"
-            (click)="cancelarAgendamento(a.id)">
-            Cancelar
-          </button>
-
-          @if (agendamentoRemarcando() === a.id) {
-            <div class="remarcar-formulario">
-
-              <mat-form-field appearance="outline">
-                <mat-label>Nova data</mat-label>
-
-                <input
-                  matInput
-                  [matDatepicker]="pickerRemarcar"
-                  [min]="hoje"
-                  (dateChange)="selecionarNovaData($event.value)">
-
-                <mat-datepicker-toggle
-                  matIconSuffix
-                  [for]="pickerRemarcar">
-                </mat-datepicker-toggle>
-
-                <mat-datepicker #pickerRemarcar></mat-datepicker>
-              </mat-form-field>
-
-              <mat-form-field appearance="outline">
-                <mat-label>Novo horário</mat-label>
-
-                <mat-select
-                  [value]="novoHorario()"
-                  (selectionChange)="novoHorario.set($event.value)">
-
-                  @for (horario of horariosDisponiveis(); track horario) {
-                    <mat-option [value]="horario">
-                      {{ horario }}
-                    </mat-option>
-                  }
-
-                </mat-select>
-              </mat-form-field>
-
-              @if (buscouHorarios() && horariosDisponiveis().length === 0) {
-                <p class="mensagem-erro">
-                  Não existem horários disponíveis para esta data.
-                  Escolha outro dia.
-                </p>
+            <span>
+              <mat-icon>payments</mat-icon>
+              Preço:
+              @if (buscarPrecoServico(a.servicoId) !== null) {
+                {{ buscarPrecoServico(a.servicoId) | currency:'BRL':'symbol':'1.2-2' }}
+              } @else {
+                Não informado
               }
+            </span>
+
+          </div>
+
+          @if (a.status === 'AGENDADO') {
+            <div class="acoes">
 
               <button
-                mat-flat-button
+                mat-stroked-button
+                class="botao-contorno"
                 type="button"
-                (click)="confirmarRemarcacao()">
-                Confirmar nova data
+                (click)="remarcarAgendamento(a)">
+                Remarcar
               </button>
+
+              <button
+                mat-stroked-button
+                class="botao-contorno"
+                type="button"
+                (click)="cancelarAgendamento(a.id)">
+                Cancelar
+              </button>
+
+              @if (agendamentoRemarcando() === a.id) {
+                <div class="remarcar-formulario">
+
+                  <mat-form-field appearance="outline">
+                    <mat-label>Nova data</mat-label>
+
+                    <input
+                      matInput
+                      [matDatepicker]="pickerRemarcar"
+                      [min]="hoje"
+                      (dateChange)="selecionarNovaData($event.value)">
+
+                    <mat-datepicker-toggle
+                      matIconSuffix
+                      [for]="pickerRemarcar">
+                    </mat-datepicker-toggle>
+
+                    <mat-datepicker #pickerRemarcar></mat-datepicker>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline">
+                    <mat-label>Novo horário</mat-label>
+
+                    <mat-select
+                      [value]="novoHorario()"
+                      (selectionChange)="novoHorario.set($event.value)">
+
+                      @for (horario of horariosDisponiveis(); track horario) {
+                        <mat-option [value]="horario">
+                          {{ horario }}
+                        </mat-option>
+                      }
+
+                    </mat-select>
+                  </mat-form-field>
+
+                  @if (buscouHorarios() && horariosDisponiveis().length === 0) {
+                    <p class="mensagem-erro">
+                      Não existem horários disponíveis para esta data.
+                      Escolha outro dia.
+                    </p>
+                  }
+
+                  <button
+                    mat-flat-button
+                    type="button"
+                    (click)="confirmarRemarcacao()">
+                    Confirmar nova data
+                  </button>
+
+                </div>
+              }
 
             </div>
           }
 
-        </div>
+        </mat-card>
+      } @empty {
+        <p class="vazio">Você ainda não tem agendamentos.</p>
       }
+    </div>
 
-    </mat-card>
-  } @empty {
-    <p class="vazio">Você ainda não tem agendamentos.</p>
-  }
-</div>
-
-<div class="novo">
-  <button
-    mat-flat-button
-    class="botao"
-    routerLink="/agendar">
-    Novo agendamento
-  </button>
-</div>
+    <div class="novo">
+      <button
+        mat-flat-button
+        class="botao"
+        routerLink="/agendar">
+        Novo agendamento
+      </button>
+    </div>
 
   </div>
 </div>
