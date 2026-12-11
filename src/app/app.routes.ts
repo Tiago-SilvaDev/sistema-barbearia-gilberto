@@ -20,7 +20,11 @@ export const routes: Routes = [
 
   { path: 'servicos', component: Servicos },
 
-  { path: 'agendar', component: Agendar },
+  {
+    path: 'agendar',
+    component: Agendar,
+    canActivate: [authGuard]
+  },
 
   {
     path: 'agendamentos',
