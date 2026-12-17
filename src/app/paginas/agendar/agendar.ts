@@ -69,8 +69,38 @@ export class Agendar {
       dataFormatada
     ).subscribe({
       next: (horarios) => {
-        this.horarios.set(horarios);
-        console.log('Horários disponíveis:', horarios);
+
+        const agora = new Date();
+
+        const dataEhHoje =
+          data.getFullYear() === agora.getFullYear() &&
+          data.getMonth() === agora.getMonth() &&
+          data.getDate() === agora.getDate();
+
+        const horariosFiltrados = dataEhHoje
+          ? horarios.filter(horario => {
+
+              const [hora, minuto] = horario.split(':').map(Number);
+
+              const dataHorario = new Date(
+                data.getFullYear(),
+                data.getMonth(),
+                data.getDate(),
+                hora,
+                minuto
+              );
+
+              return dataHorario > agora;
+            })
+          : horarios;
+
+        this.horarios.set(horariosFiltrados);
+
+        if (!horariosFiltrados.includes(this.horarioEscolhido() ?? '')) {
+          this.horarioEscolhido.set(null);
+        }
+
+        console.log('Horários disponíveis:', horariosFiltrados);
       },
       error: (erro) => {
         console.error('Erro ao buscar horários:', erro);

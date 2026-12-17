@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sistema-barbearia-gilberto",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist/barbearia-gilberto/browser"
+  }
+}
+
